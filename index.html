@@ -292,8 +292,7 @@ pre {
   max-width: 520px;
   margin: 0 auto;
   padding:
-    calc(10px + var(--tg-safe-area-inset-top, 0px)
-    + var(--tg-content-safe-area-inset-top, 0px))
+    0
     12px
     calc(105px + env(safe-area-inset-bottom));
 }
@@ -303,9 +302,12 @@ pre {
   justify-content: space-between;
   align-items: center;
   background: var(--head);
-  height: 88px;
+  --topSpace: calc(10px + var(--tg-safe-area-inset-top, 0px)
+    + var(--tg-content-safe-area-inset-top, 0px));
+  height: calc(88px + var(--topSpace));
   margin: 0 -12px;
-  padding: 0 12px;
+  padding: var(--topSpace) 12px 0;
+  box-sizing: border-box;
   color: var(--ac);
   border-bottom: 1px solid var(--br);
 }
@@ -1893,25 +1895,38 @@ function logo(brand) {
   d.textContent =
     brand.charAt(0).toUpperCase();
 
-  const img = new Image();
-
+  const slug = brand.normalize('NFC').trim().toLowerCase()
+    .replace(/[\s\u2010-\u2015-]+/g, '-');
+  const aliases = new Map([
+    ['сарма', ['sarma']],
+    ['северный', ['severny', 'severniy', 'severnyy']],
+    ['хулиган', ['huligan', 'hooligan', 'khuligan']],
+    ['blackburn', ['black-burn']],
+    ['must-have', ['musthave']]
+  ]);
+  const names = [slug, ...(aliases.get(slug) || [])];
+  const img = document.createElement('img');
   img.alt = brand;
-  img.loading = 'eager';
+  img.hidden = true;
+  d.appendChild(img);
 
   img.onload = () => {
-    d.textContent = '';
+    d.firstChild !== img && d.firstChild.remove();
     d.style.background = '#fff';
-    d.appendChild(img);
+    img.hidden = false;
   };
 
-  img.src =
-    'logos/' +
-    encodeURIComponent(
-      brand
-        .toLowerCase()
-        .replace(/\s+/g, '-')
-    ) +
-    '.png';
+  function nextLogo() {
+    if (!names.length) {
+      img.remove();
+      return;
+    }
+    const file = encodeURIComponent(names.shift()) + '.png';
+    img.src = new URL('./logos/' + file + '?v=3', document.baseURI).href;
+  }
+
+  img.onerror = nextLogo;
+  nextLogo();
 
   return d;
 }
