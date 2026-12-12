@@ -787,6 +787,21 @@ nav svg {
   }
 }
 
+/* Единый фон авторизации и панели управления */
+
+#gate,
+#panel {
+  background: #191715;
+  isolation: isolate;
+}
+
+#gate .emblem,
+#panel .emblem {
+  mix-blend-mode: screen;
+  filter: grayscale(100%) contrast(200%);
+  background-color: #000000;
+}
+   
 </style>
 </head>
 
