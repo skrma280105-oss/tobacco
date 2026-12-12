@@ -400,6 +400,13 @@ pre {
    ЗАГРУЗКА И АНИМАЦИИ
    ========================================== */
 
+html.asia-loading,
+html.asia-loading body {
+  overflow: hidden;
+  background: var(--head);
+  transition: none;
+}
+
 #splash {
   position: fixed;
   inset: 0;
@@ -1377,6 +1384,7 @@ async function run(fn) {
     document.body.classList.remove('busy');
 
     $('splash').hidden = true;
+    document.documentElement.classList.remove('asia-loading');
   }
 }
 
@@ -1575,6 +1583,7 @@ async function enter(v) {
 
   theme(v);
 
+  document.documentElement.classList.toggle('asia-loading', v === 'Asia');
   $('splash').hidden = false;
 
   const [r] = await Promise.all([
