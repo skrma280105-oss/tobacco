@@ -1896,7 +1896,7 @@ function logo(brand) {
   const img = new Image();
 
   img.alt = brand;
-  img.loading = 'lazy';
+  img.loading = 'eager';
 
   img.onload = () => {
     d.textContent = '';
