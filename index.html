@@ -795,6 +795,24 @@ nav svg {
   filter: url(#dymWhite);
 }
 
+
+.pass-field { position: relative; }
+#pass { width: 100%; padding-right: 50px; min-height: 46px; }
+#pass::-ms-reveal { display: none; }
+.pass-eye {
+  position: absolute;
+  inset: 0 2px 0 auto;
+  width: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tx);
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+.pass-eye:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+#pass[type="password"] + .pass-eye .slash { display: none; }
 </style>
 </head>
 
@@ -826,9 +844,9 @@ nav svg {
       required
     >
 
-    <label>Пароль</label>
+    <label for="pass">Пароль</label>
 
-    <div class="row">
+    <div class="pass-field">
 
       <input
         id="pass"
@@ -840,10 +858,20 @@ nav svg {
 
       <button
         type="button"
-        class="btn"
+        class="pass-eye"
+        aria-label="Показать пароль"
+        aria-controls="pass"
         onclick="togglePass(this)"
       >
-        Показать
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
+          <g class="slash">
+            <path d="M3 21L21 3" stroke="var(--card)" stroke-width="5"/>
+            <path d="M3 21L21 3"/>
+          </g>
+        </svg>
       </button>
 
     </div>
@@ -1515,9 +1543,9 @@ function togglePass(button) {
     ? 'text'
     : 'password';
 
-  button.textContent = p.type === 'password'
-    ? 'Показать'
-    : 'Скрыть';
+  button.setAttribute('aria-label', p.type === 'password'
+    ? 'Показать пароль'
+    : 'Скрыть пароль');
 }
 
 $('signin').onsubmit = e => {
