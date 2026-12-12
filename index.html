@@ -219,6 +219,16 @@ label {
   min-width: 0;
 }
 
+.row > .brand-mode {
+  margin: 5px 0;
+  flex: 0 0 auto;
+  min-width: 94px;
+  white-space: nowrap;
+  align-self: stretch;
+  padding: 0 10px;
+  text-align: center;
+}
+
 .btns {
   display: flex;
   gap: 8px;
@@ -1969,7 +1979,7 @@ function logo(brand) {
 }
 
 function brandMode() {
-  return mk(
+  const button = mk(
     namesOnly ? 'Логотипы' : 'Названия',
 
     () => {
@@ -1985,6 +1995,8 @@ function brandMode() {
       draw();
     }
   );
+  button.classList.add("brand-mode");
+  return button;
 }
 
 function brandGrid(items, pick) {
