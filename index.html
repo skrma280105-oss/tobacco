@@ -1,89 +1,801 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<title>Табачная полка</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Дым — Табачная полка</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
-:root{--bg:#16161a;--card:#222228;--tx:#f2f2f2;--mut:#9a9aa5;--ac:#e8a33d;--br:#33333b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",sans-serif}
-#app{max-width:520px;margin:0 auto;padding:calc(12px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 12px 100px}
-.top{display:flex;gap:8px;align-items:center}.top h2{margin:0;flex:1;font-size:20px}.top span{font-size:13px;color:var(--mut)}
-input,select,textarea{width:100%;padding:11px;margin:4px 0;font-size:16px;color:var(--tx);background:var(--card);border:1px solid var(--br);border-radius:10px}
-textarea{min-height:70px}
-label{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
-.btn{padding:11px 14px;font-size:15px;color:var(--tx);background:var(--card);border:1px solid var(--br);border-radius:10px}
-.pri{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
-.row{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
-.btns{display:flex;gap:8px;margin-top:10px}.btns .btn{flex:1}
-.card{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:12px;margin:10px 0}
-.ttl{font-size:18px;font-weight:600}.sub{color:var(--mut);font-size:13px;margin-top:2px}.st{font-size:14px;margin-top:6px}
-.tier{min-width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#111}
-.tA{background:#3fb950}.tB{background:#8bc34a}.tC{background:#e8c53d}.tD{background:#e8873d}.tE{background:#e5534b}
-details{margin-top:8px;font-size:14px}.cm{margin:6px 0;color:var(--mut)}
-.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px 4px;font-size:15px;color:var(--tx);background:var(--card);border:1px solid var(--br);border-radius:10px}
-.seg button.on{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
-.rng{display:flex;align-items:center;gap:12px}.rng input{padding:0}.rng b{min-width:24px;text-align:right;font-size:18px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;padding:8px 8px max(8px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px));background:#1c1c21;border-top:1px solid var(--br)}
-nav button{flex:1 1 auto;padding:10px 6px;font-size:12px;color:var(--tx);background:var(--card);border:1px solid var(--br);border-radius:10px;white-space:nowrap}nav button.on{background:var(--ac);color:#111;border-color:var(--ac);font-weight:700}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:5}
-#ov2{z-index:6}
-.sheet{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:16px;border-radius:16px 16px 0 0}
-.empty{text-align:center;color:var(--mut);padding:24px}
-#msg{margin-top:8px;text-align:center;font-size:14px;color:#e5534b;min-height:18px}
-#toast{position:fixed;left:12px;right:12px;bottom:84px;background:#e5534b;color:#fff;padding:10px;border-radius:10px;display:none;z-index:9;text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.bc{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:14px 8px;text-align:center;position:relative}
-.lg{width:56px;height:56px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#fff;overflow:hidden}
-.lg img{width:100%;height:100%;object-fit:contain}
-.bc .n{font-weight:600;font-size:14px;word-break:break-word}
-.bc .c{color:var(--mut);font-size:12px;margin-top:2px}
-.nw{position:absolute;top:8px;right:8px;background:var(--ac);color:#111;border-radius:8px;font-size:10px;font-weight:700;padding:2px 6px}
-/* глоссарий */
-.gp{margin:8px 0;font-size:14px;line-height:1.5}
-.gu{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.5}.gu li{margin:4px 0}
-.gw{overflow-x:auto;margin:8px 0}
-.gt{border-collapse:collapse;font-size:13px;width:100%}
-.gt td{border:1px solid var(--br);padding:6px 8px;vertical-align:top;white-space:pre-line;line-height:1.4}
-.gt td:first-child{min-width:84px}
-.gd summary{font-weight:600;font-size:15px;cursor:pointer}
-.gd[open] summary{margin-bottom:6px}
-[hidden]{display:none!important}
-:root{--bg:#191715;--ac:white;--card:#252422;--br:#403f3d;--head:#191715;--tx:white;--mut:#bdbbb9;--btn:#111;--mark:url("venues/DYM.png");--sz:133px}
-:root[data-v=London]{--bg:#0d0d0d;--head:#000000;--ac:#e2b467;--br:#463b29;--card:#1c1a17;--mark:url("venues/London.png");--sz:78px}
-:root[data-v=Georgia]{--bg:#0d0d0d;--head:#000000;--ac:#ff6965;--br:#503031;--card:#211919;--mark:url("venues/Georgia.png");--sz:78px}
-:root[data-v=Asia]{--bg:#fff;--head:#e20001;--ac:#c80000;--br:#ead6d6;--card:#fff6f6;--tx:#221919;--mut:#735959;--btn:white;--mark:url("venues/Asia.png")}
-:root[data-v=Bali]{--bg:#fffbef;--head:#fffbef;--ac:#34551d;--br:#d7d9c2;--card:#f3f2e5;--tx:#223219;--mut:#59624d;--btn:white;--mark:url("venues/Bali.png")}
-body{transition:background .22s;overflow-wrap:anywhere}button,.bc{cursor:pointer}button:active{transform:scale(.97)}
-.btn.pri,.seg button.on,nav button.on,.nw{color:var(--btn)}input{accent-color:var(--ac)}
-.top{background:var(--head);height:88px;margin:0 -12px;padding:0 12px;justify-content:space-between;color:var(--ac)}
-.top b,.top button{width:72px;font-size:13px}.top button{padding:9px}
-[data-v=Asia] .top b{color:white}
-.tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:9px 0}.tools span{flex:1;font-size:12px;color:var(--mut);min-width:40px}.tools .btn{font-size:12px;padding:9px 7px}
-.emblem{width:122px;height:80px;background:var(--mark) center/var(--sz) auto no-repeat;margin:auto}
-#gate,#panel{max-width:520px;margin:auto;padding:calc(16px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 18px 50px}
-#gate{max-width:410px;padding-top:max(14vh,100px);text-align:center}#gate label{text-align:left;margin:16px 0 5px}#gate .emblem{transform:scale(1.7);margin-bottom:34px}
-.row{align-items:center;min-width:0}.row>*{min-width:0}.wide{width:100%;margin-top:22px}
-#splash{position:fixed;inset:0;display:grid;place-content:center;background:var(--head);z-index:8}
-#splash .emblem{transform:scale(1.65)}#splash:after{content:'';margin-top:52px;background:var(--ac);height:2px;animation:wait 1s infinite alternate}
-[data-v=Asia] #splash:after{background:white}
-@keyframes wait{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
-@keyframes show{from{opacity:0;transform:translateY(6px)}}
-#main>*,.sheet,#panel,.grid,.card{animation:show .23s ease-out}
-nav{z-index:3;max-width:520px;margin:auto;background:var(--bg);gap:2px;padding-inline:4px}
-nav button{font-size:clamp(10px,2.9vw,13px);padding:7px 1px;border:0;background:none;min-width:0}
-nav svg{width:21px;height:21px;display:block;margin:0 auto 4px}
-.btns{flex-wrap:wrap}.btns .btn{padding:10px 7px}
-.names{grid-template-columns:1fr}.names .bc{display:flex;align-items:center;gap:12px;text-align:left;padding:14px}.names .nw{position:static;margin-left:auto}
-#panel summary{font-weight:bold;padding:10px 0;cursor:pointer}#panel details{font-size:15px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}a{color:var(--ac)}
-#panel .bar{height:5px;background:var(--ac);margin:9px 0;border-radius:4px}
-body.busy{cursor:progress}body.busy button,body.busy .bc{pointer-events:none;opacity:.65}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#gate .emblem,#panel .emblem{background: url("venues/DYM.png") center / 133px auto no-repeat;mix-blend-mode:normal;filter:url(#dymWhite)}
+
+/* ==========================================
+   ОСНОВНАЯ ЦВЕТОВАЯ ПАЛИТРА
+   ========================================== */
+
+:root {
+  --bg: #191715;
+  --card: #252422;
+  --tx: #ffffff;
+  --mut: #bdbbb9;
+  --ac: #ffffff;
+  --br: #403f3d;
+  --head: #191715;
+  --btn: #111111;
+  --mark: url("venues/DYM.png");
+  --sz: 133px;
+}
+
+/* LONDON */
+
+:root[data-v="London"] {
+  --bg: #0d0d0d;
+  --head: #000000;
+  --ac: #e2b467;
+  --br: #463b29;
+  --card: #1c1a17;
+  --tx: #fcf6ec;
+  --mut: #bdb4a6;
+  --btn: #111111;
+  --mark: url("venues/London.png");
+  --sz: 78px;
+}
+
+/* GEORGIA */
+
+:root[data-v="Georgia"] {
+  --bg: #0d0d0d;
+  --head: #000000;
+  --ac: #ff6965;
+  --br: #503031;
+  --card: #211919;
+  --tx: #fff3ef;
+  --mut: #c4aaaa;
+  --btn: #111111;
+  --mark: url("venues/Georgia.png");
+  --sz: 78px;
+}
+
+/* ASIA */
+
+:root[data-v="Asia"] {
+  --bg: #ffffff;
+  --head: #e20001;
+  --ac: #c80000;
+  --br: #ead6d6;
+  --card: #fff6f6;
+  --tx: #221919;
+  --mut: #735959;
+  --btn: #ffffff;
+  --mark: url("venues/Asia.png");
+  --sz: 133px;
+}
+
+/* BALI */
+
+:root[data-v="Bali"] {
+  --bg: #fffbef;
+  --head: #fffbef;
+  --ac: #34551d;
+  --br: #d7d9c2;
+  --card: #f3f2e5;
+  --tx: #223219;
+  --mut: #59624d;
+  --btn: #ffffff;
+  --mark: url("venues/Bali.png");
+  --sz: 133px;
+}
+
+/* ==========================================
+   ОБЩИЕ СТИЛИ
+   ========================================== */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+  transition: background .25s, color .25s;
+  overflow-wrap: anywhere;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: transform .15s, opacity .15s;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+h1, h2, h3 {
+  margin: 14px 0;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+h3 {
+  font-size: 19px;
+}
+
+a {
+  color: var(--ac);
+}
+
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  margin: 5px 0;
+  font-size: 16px;
+  color: var(--tx);
+  background: var(--card);
+  border: 1px solid var(--br);
+  border-radius: 12px;
+  outline: none;
+  accent-color: var(--ac);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ac);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--mut);
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.btn {
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--tx);
+  background: var(--card);
+  border: 1px solid var(--br);
+  border-radius: 12px;
+}
+
+.pri {
+  background: var(--ac);
+  color: var(--btn);
+  border-color: var(--ac);
+  font-weight: 600;
+}
+
+.wide {
+  width: 100%;
+  margin: 12px 0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row > * {
+  min-width: 0;
+}
+
+.btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.btns .btn {
+  flex: 1;
+  padding: 11px 8px;
+  font-size: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--br);
+  border-radius: 16px;
+  padding: 14px;
+  margin: 10px 0;
+  animation: show .22s ease-out;
+}
+
+.ttl {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sub {
+  color: var(--mut);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.st {
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+.empty {
+  color: var(--mut);
+  text-align: center;
+  padding: 32px 12px;
+}
+
+.cm {
+  margin: 8px 0;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+details {
+  margin-top: 10px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+/* ==========================================
+   ШАПКА ПРИЛОЖЕНИЯ
+   ========================================== */
+
+#app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding:
+    calc(10px + var(--tg-safe-area-inset-top, 0px)
+    + var(--tg-content-safe-area-inset-top, 0px))
+    12px
+    calc(105px + env(safe-area-inset-bottom));
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--head);
+  height: 88px;
+  margin: 0 -12px;
+  padding: 0 12px;
+  color: var(--ac);
+  border-bottom: 1px solid var(--br);
+}
+
+.top b,
+.top button {
+  width: 72px;
+  font-size: 13px;
+}
+
+.top button {
+  padding: 9px;
+}
+
+[data-v="Asia"] .top b {
+  color: white;
+}
+
+.emblem {
+  width: 122px;
+  height: 80px;
+  background: var(--mark) center /
+    var(--sz) auto no-repeat;
+  margin: auto;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.tools span {
+  flex: 1;
+  min-width: 45px;
+  font-size: 12px;
+  color: var(--mut);
+}
+
+.tools .btn {
+  font-size: 12px;
+  padding: 9px 7px;
+}
+
+/* ==========================================
+   АВТОРИЗАЦИЯ
+   ========================================== */
+
+#gate {
+  max-width: 410px;
+  margin: auto;
+  padding: max(14vh, 105px) 25px 40px;
+  text-align: center;
+}
+
+#gate .emblem {
+  transform: scale(1.7);
+  margin-bottom: 35px;
+}
+
+#gate h1 {
+  font-size: 27px;
+  margin-bottom: 25px;
+}
+
+#gate label {
+  text-align: left;
+  margin: 16px 0 5px;
+}
+
+#gate .pri {
+  padding: 16px;
+  margin-top: 23px;
+  font-size: 17px;
+}
+
+#keep {
+  width: auto;
+  margin-right: 7px;
+}
+
+#info {
+  font-size: 14px;
+  color: var(--mut);
+}
+
+/* ==========================================
+   ЗАГРУЗКА И АНИМАЦИИ
+   ========================================== */
+
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--head);
+  display: grid;
+  place-content: center;
+}
+
+#splash .emblem {
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+#splash::after {
+  content: "";
+  margin-top: 50px;
+  height: 3px;
+  border-radius: 10px;
+  background: var(--ac);
+  animation: loading 1s infinite alternate;
+}
+
+[data-v="Asia"] #splash::after {
+  background: white;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1.45);
+    opacity: .8;
+  }
+
+  50% {
+    transform: scale(1.65);
+    opacity: 1;
+  }
+}
+
+@keyframes loading {
+  from {
+    transform: scaleX(.1);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#main > *,
+.sheet,
+#panel,
+.grid {
+  animation: show .23s ease-out;
+}
+
+body.busy button,
+body.busy .bc {
+  pointer-events: none;
+  opacity: .65;
+}
+
+/* ==========================================
+   НАВИГАЦИЯ
+   ========================================== */
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  gap: 3px;
+  max-width: 520px;
+  margin: auto;
+  padding: 8px 5px
+    max(
+      10px,
+      env(safe-area-inset-bottom),
+      var(--tg-safe-area-inset-bottom, 0px)
+    );
+  background: var(--bg);
+  border-top: 1px solid var(--br);
+}
+
+nav button {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 1px;
+  font-size: clamp(10px, 2.9vw, 13px);
+  color: var(--tx);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+nav button.on {
+  background: var(--ac);
+  color: var(--btn);
+  font-weight: 700;
+}
+
+nav svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  margin: 0 auto 5px;
+}
+
+/* ==========================================
+   БРЕНДЫ И ЛОГОТИПЫ
+   ========================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.bc {
+  background: var(--card);
+  border: 1px solid var(--br);
+  border-radius: 16px;
+  padding: 15px 8px;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.bc:active {
+  transform: scale(.97);
+}
+
+.lg {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bc .n {
+  font-weight: 600;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.bc .c {
+  color: var(--mut);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.nw {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--ac);
+  color: var(--btn);
+  padding: 3px 6px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.names {
+  grid-template-columns: 1fr;
+}
+
+.names .bc {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 16px;
+}
+
+.names .n {
+  flex: 1;
+}
+
+.names .nw {
+  position: static;
+  margin-left: auto;
+}
+
+/* ==========================================
+   ОЦЕНКИ
+   ========================================== */
+
+.tier {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #111;
+}
+
+.tA { background: #3fb950; }
+.tB { background: #8bc34a; }
+.tC { background: #e8c53d; }
+.tD { background: #e8873d; }
+.tE { background: #e5534b; }
+
+.seg {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.seg button {
+  flex: 1;
+  padding: 11px 4px;
+  font-size: 15px;
+  color: var(--tx);
+  background: var(--card);
+  border: 1px solid var(--br);
+  border-radius: 11px;
+}
+
+.seg button.on {
+  background: var(--ac);
+  color: var(--btn);
+  border-color: var(--ac);
+  font-weight: 600;
+}
+
+.rng {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rng input {
+  padding: 0;
+}
+
+.rng b {
+  min-width: 25px;
+  font-size: 19px;
+  text-align: right;
+}
+
+/* ==========================================
+   МОДАЛЬНЫЕ ОКНА
+   ========================================== */
+
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: rgba(0,0,0,.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+#confirmBox {
+  z-index: 8;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90dvh;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--tx);
+  padding: 18px;
+  padding-bottom:
+    max(20px, env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+}
+
+#toast {
+  position: fixed;
+  z-index: 30;
+  left: 12px;
+  right: 12px;
+  bottom: 90px;
+  max-width: 490px;
+  margin: auto;
+  background: #c73737;
+  border-radius: 12px;
+  color: white;
+  padding: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ==========================================
+   ПАНЕЛЬ УПРАВЛЕНИЯ
+   ========================================== */
+
+#panel {
+  max-width: 520px;
+  margin: auto;
+  padding:
+    calc(16px + var(--tg-safe-area-inset-top, 0px)
+    + var(--tg-content-safe-area-inset-top, 0px))
+    18px 60px;
+}
+
+#panel summary {
+  padding: 9px 0;
+}
+
+#panel .bar {
+  height: 6px;
+  background: var(--ac);
+  border-radius: 5px;
+  margin: 9px 0;
+}
+
+#panel .grid button {
+  min-height: 65px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   ГЛОССАРИЙ
+   ========================================== */
+
+.gp {
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gu {
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gw {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.gt {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.gt td {
+  border: 1px solid var(--br);
+  padding: 8px;
+  white-space: pre-line;
+  vertical-align: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+#gate .emblem,
+#panel .emblem {
+  filter: url(#dymWhite);
+}
+
 </style>
 </head>
+
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><filter id="dymWhite" color-interpolation-filters="sRGB">
@@ -92,779 +804,3772 @@ body.busy{cursor:progress}body.busy button,body.busy .bc{pointer-events:none;opa
 0 0 0 0 1
 1.25 0 0 0 -0.125"/>
 </filter></defs></svg>
-<div id="gate">
-<div class="emblem"></div><h1>Вход в систему</h1>
-<form id="signin" hidden>
-<label>Логин<input id="login" required autocomplete="username" placeholder="Название заведения"></label>
-<label>Пароль</label><div class="row"><input id="pass" type="password" required autocomplete="current-password"><button type="button" class="btn" onclick="togglePass(this)">Показать</button></div>
-<label><input type="checkbox" id="keep" checked style="width:auto"> Запомнить на 90 дней</label>
-<button class="btn pri wide">Войти</button></form>
-<p id="info">Проверяем Telegram…</p><button class="btn" hidden id="retry" onclick="location.reload()">Перезагрузить</button>
-</div>
-<div id="panel" hidden></div>
-<div id="splash" hidden><div class="emblem"></div></div>
-<div id="app" hidden>
-<div class="top"><b id="place"></b><div class="emblem"></div><button class="btn" onclick="leave()">Выйти</button></div>
-<div class="tools"><span id="me"></span><button class="btn" id="glink" onclick="tab='gl';glb='';draw()">Глоссарий</button><button class="btn" id="adm" onclick="catForm()">Бренды</button><button class="btn" id="manage" onclick="dashboard()">Управление</button><button class="btn" aria-label="Обновить" onclick="refreshNow()">↻</button></div>
-<div id="main"></div></div>
-<nav id="nav" hidden></nav>
-<div id="toast"></div>
 
-<div class="ov" id="ov"><div class="sheet">
-  <h3 id="ft"></h3>
-  <div id="g_base">
-    <label>Бренд</label><select id="brand" onchange="onBrand()"></select>
-    <label>Линейка</label><select id="line"></select>
-    <label>Название</label><input id="title" placeholder="Название табака">
+<!-- АВТОРИЗАЦИЯ -->
+
+<div id="gate">
+
+  <div class="emblem"></div>
+
+  <h1>Вход в систему</h1>
+
+  <form id="signin" hidden>
+
+    <label>Логин</label>
+
+    <input
+      id="login"
+      placeholder="Название заведения"
+      autocomplete="username"
+      required
+    >
+
+    <label>Пароль</label>
+
+    <div class="row">
+
+      <input
+        id="pass"
+        type="password"
+        placeholder="Введите пароль"
+        autocomplete="current-password"
+        required
+      >
+
+      <button
+        type="button"
+        class="btn"
+        onclick="togglePass(this)"
+      >
+        Показать
+      </button>
+
+    </div>
+
+    <label>
+      <input type="checkbox" id="keep" checked>
+      Запомнить на 90 дней
+    </label>
+
+    <button class="btn pri wide" type="submit">
+      Войти
+    </button>
+
+  </form>
+
+  <p id="info">Проверяем Telegram…</p>
+
+  <button
+    class="btn"
+    id="retry"
+    hidden
+    onclick="location.reload()"
+  >
+    Перезагрузить
+  </button>
+
+</div>
+
+<!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
+
+<div id="panel" hidden></div>
+
+<!-- ЭКРАН ЗАГРУЗКИ -->
+
+<div id="splash" hidden>
+  <div class="emblem"></div>
+</div>
+
+<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+
+<div id="app" hidden>
+
+  <div class="top">
+
+    <b id="place"></b>
+
+    <div class="emblem"></div>
+
+    <button class="btn" onclick="leave()">
+      Выйти
+    </button>
+
   </div>
-  <div id="g_dir"><label>Направление</label><select id="dir"></select></div>
-  <div id="g_flavor"><label>Вкус</label><input id="flavor" placeholder="Например: малина, сливки"></div>
-  <div id="g_str"><label>Крепость</label><div class="rng"><input id="str" type="range" min="1" max="10" value="5" oninput="sv(this)"><b>5</b></div></div>
-  <div id="g_score"><label>Оценка</label><div class="rng"><input id="score" type="range" min="1" max="10" value="5" oninput="sv(this)"><b>5</b></div></div>
-  <div id="g_tier"><label>Тир</label><div class="seg" id="tierSeg"></div></div>
-  <div id="g_take"><label>Брать</label><div class="seg" id="takeSeg"></div></div>
-  <div id="g_comment"><label>Комментарий</label><textarea id="comment"></textarea></div>
-  <div id="msg"></div>
-  <div class="btns"><button class="btn" onclick="closeForm()">Отмена</button><button class="btn pri" id="save" onclick="submit()">Сохранить</button></div>
-</div></div>
-<div class="ov" id="ovm"><div class="sheet" id="sheetm"></div></div>
-<div class="ov" id="ov2"><div class="sheet" id="sheet2"></div></div>
+
+  <div class="tools">
+
+    <span id="me"></span>
+
+    <button
+      class="btn"
+      id="glink"
+      onclick="openGlossary()"
+    >
+      Глоссарий
+    </button>
+
+    <button class="btn" onclick="catForm()">
+      Бренды
+    </button>
+
+    <button
+      class="btn"
+      id="manage"
+      onclick="dashboard()"
+    >
+      Управление
+    </button>
+
+    <button
+      class="btn"
+      onclick="refreshNow()"
+      aria-label="Обновить"
+    >
+      ↻
+    </button>
+
+  </div>
+
+  <div id="main"></div>
+
+</div>
+
+<nav id="nav" hidden></nav>
+
+<!-- МОДАЛЬНЫЕ ОКНА -->
+
+<div class="ov" id="modal" hidden>
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div class="ov" id="confirmBox" hidden>
+  <div class="sheet" id="confirmSheet"></div>
+</div>
+
+<div id="toast" hidden></div>
 
 <script>
+
+// ==========================================
+// НАСТРОЙКИ
+// ==========================================
+
 const API = 'https://script.google.com/macros/s/AKfycbzeOPsm6cJUuF8ZcHbMZ1LhTg9A20QIKlVpcsBpB4t5qAMAIcttyln29SxhShYuKi31/exec';
-const CATALOG={};
-const DIRS = ['Фрукты', 'Ягоды', 'Десертка', 'Выпечка', 'Травянистость', 'Алкоголь', 'Безаромка', 'Бустер', 'Парфюмка', 'Сигарка', 'Гастрономия'];
+
+const venues = [
+  'London',
+  'Asia',
+  'Bali',
+  'Georgia'
+];
+
+const DIRS = [
+  'Фрукты',
+  'Ягоды',
+  'Десертка',
+  'Выпечка',
+  'Травянистость',
+  'Алкоголь',
+  'Безаромка',
+  'Бустер',
+  'Парфюмка',
+  'Сигарка',
+  'Гастрономия'
+];
+
 const TIERS = ['A', 'B', 'C', 'D', 'E'];
-const TAKE = ['Да', 'Нет'];
-const LBL = { shelf: 'на полке', order: 'в «Заказать»', try: 'в «Попробовать»', archive: 'в архиве' };
-const MODES = {
-  shelf: { t: 'Добавить на полку', g: ['base', 'dir'] },
-  exp: { t: 'Эксперимент', g: ['base', 'dir', 'flavor', 'score', 'take', 'comment'] },
-  wish: { t: 'В список желаемого', g: ['base'] },
-  toShelf: { t: 'На полку', g: ['dir'] },
-  rate: { t: 'Оценить', g: ['score', 'tier', 'comment'] },
-  editFull: { t: 'Изменить', g: ['base', 'dir', 'flavor'], keep: 1 },
-  editBase: { t: 'Изменить', g: ['base'], keep: 1 }
+
+const LBL = {
+  shelf: 'на полке',
+  order: 'в «Заказать»',
+  try: 'в «Попробовать»',
+  archive: 'в архиве'
 };
-const tg = window.Telegram && window.Telegram.WebApp;
-let data = [], mixes = [], me = { name: '', admin: false }, tab = 'shelf', wsub = 'order', cur = null, tier = '', take = '';
-let wbrand = '', wq = '', sbrand = '', CAT = Object.create(null), EXTRA = [], flat = {};
-try { flat = JSON.parse(localStorage.getItem('flat') || '{}'); } catch (e) {}
-const filt = { q: '', d: '', t: '' };
+
+const tg = window.Telegram?.WebApp;
+
 const $ = id => document.getElementById(id);
 
-const venues=['London','Asia','Bali','Georgia'];
-let session={venue:'',token:''},rev='',busy=false,active=false,root=false;
-const memoryKey='dym-session-v2';
-function remember(store){
- try{localStorage.removeItem(memoryKey);sessionStorage.removeItem(memoryKey);
- if(store) (store==='long'?localStorage:sessionStorage).setItem(memoryKey,JSON.stringify(session))}
- catch(e){note('Браузер ограничил сохранение входа')}
-}
-function togglePass(b){const p=$('pass');p.type=p.type==='password'?'text':'password';b.textContent=p.type==='password'?'Показать':'Скрыть'}
-function theme(v){
- document.documentElement.dataset.v=v;
- if(tg)try{const css=getComputedStyle(document.documentElement);tg.setHeaderColor(css.getPropertyValue('--head').trim());tg.setBackgroundColor(css.getPropertyValue('--bg').trim())}catch(e){}
-}
-function screen(id){
- active=id==='app';
- for(const x of ['app','gate','panel','nav'])$(x).hidden=x!==id&&!(x==='nav'&&active);
- closeForm();closeM();$('ov2').style.display='none';theme(active?session.venue:'');scrollTo(0,0)
-}
-function reset(){
- session={venue:'',token:''};rev='';remember();screen('gate');$('signin').hidden=false;$('info').textContent='';$('pass').value='';data=[];mixes=[];$('main').replaceChildren()
-}
-async function rpc(op,d={}){
- const requestToken=session.token;const response=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({initData:tg?.initData||'',...session,rev,op,d}),signal:AbortSignal.timeout(45000)});
- const j=await response.json();
- if(!j.ok){
-  if(j.error==='SESSION'){if(session.token===requestToken)reset();throw Error('Войдите заново')}
-  if(j.error==='CONFLICT')throw Error('Данные изменились. Скопируйте правки, закройте форму и нажмите ↻');
-  throw Error(j.error)
- }
- return j.data
-}
-async function run(fn){
- if(busy)return;
- busy=true;document.body.classList.add('busy');
- try{await fn()}catch(e){note(e.message);$('msg').textContent=e.message;$('save').disabled=false;
- if(!$('gate').hidden){$('info').textContent=e.message;$('retry').hidden=false}}
- finally{busy=false;document.body.classList.remove('busy');$('splash').hidden=true}
-}
-async function enter(v){
- session.venue=v;theme(v);$('splash').hidden=false;
- const [r]=await Promise.all([rpc('getAll'),new Promise(done=>setTimeout(done,650))]);
- tab='shelf';wsub='order';sbrand=wbrand=wq=glb=glq='';Object.assign(filt,{q:'',d:'',t:''});
- screen('app');applyAll(r)
-}
-function leave(){choose('Выйти из '+session.venue+'?',[['Выйти',()=>run(async()=>{await rpc('logout');if(root)await showPanel();else reset()})],['Отмена']])}
-$('signin').onsubmit=e=>{e.preventDefault();run(async()=>{
- session=await rpc('login',{login:$('login').value,pass:$('pass').value,remember:$('keep').checked});
- $('pass').value='';remember($('keep').checked?'long':'short');await enter(session.venue)
-})}
-function start(){run(async()=>{
- const who=await rpc('hello');root=who.root;
- if(root){await showPanel();return}
- try{session=JSON.parse(localStorage.getItem(memoryKey)||sessionStorage.getItem(memoryKey))||session}catch(e){}
- if(session.token&&venues.includes(session.venue))await enter(session.venue);else reset()
-})}
-function applyAll(r){
- data=r.items;mixes=r.mixes;me=r.me;rev=r.rev;
- buildCat(r.catalog);refillBrands();
- $('me').textContent=me.name;$('place').textContent=me.venue;
- $('glink').hidden=me.venue!=='London';$('manage').hidden=!me.root;
- draw()
-}
-function canPoll(){return active&&!document.hidden&&!['ov','ovm','ov2'].some(x=>$(x).style.display==='flex')&&!document.activeElement.matches('input,textarea,select')&&!document.querySelector('#main details[open]')}
-let polling=false;
-async function poll(){
- if(!canPoll()||busy||polling)return;
- polling=true;const old=rev,v=session.venue;
- try{const r=await rpc('poll');if(!r.same&&canPoll()&&!busy&&old===rev&&v===session.venue)applyAll(r)}
- catch(e){note(e.message)}finally{polling=false}
-}
-function refreshNow(){run(async()=>applyAll(await rpc('getAll')))}
-setInterval(poll,30000);document.addEventListener('visibilitychange',poll);
-function call(op,d,ok){run(async()=>{
- await rpc(op,d);if(ok)ok();
- applyAll(await rpc('getAll'))
-})}
-let namesOnly=false;try{namesOnly=localStorage.getItem('dymNames')==='1'}catch(e){}
-function brandMode(){
- return mk(namesOnly?'Логотипы':'Названия',()=>{namesOnly=!namesOnly;try{localStorage.setItem('dymNames',namesOnly?'1':'0')}catch(e){}draw()})
-}
-function dashboard(){run(showPanel)}
-const actions={login:'Вход',logout:'Выход',add:'Добавление',editFull:'Изменение',experiment:'Эксперимент',rate:'Оценка',remove:'Снятие с полки',restore:'Восстановление',del:'Удаление',catAdd:'Добавление в каталог',catBrand:'Удаление бренда',catDel:'Удаление из каталога',mixSave:'Сохранение микса',mixDel:'Удаление микса',mixRate:'Оценка микса',backup:'Копирование',revoke:'Завершение входа',password:'Смена пароля'};
-const dateText=x=>new Date(x).toLocaleString('ru-RU');
-async function showPanel(){
- const r=await rpc('panel');screen('panel');
- const p=$('panel');p.replaceChildren(el('div','emblem'),el('h1','','Управление'),el('div','sub','Главный администратор · выберите заведение'));
- const grid=el('div','grid');p.append(grid);
- venues.forEach(v=>grid.append(mk(v,()=>run(()=>enter(v)))));
- function group(title){const a=el('details','card');a.append(el('summary','',title));p.append(a);return a}
- const stats=group('Статистика сети');stats.open=true;
- stats.append(el('div','sub','Текущее состояние · средняя оценка по всем голосам за карточки'));
- const max=Math.max(1,...r.stats.map(x=>x.shelf));
- r.stats.forEach(x=>{
-  const bar=el('div','bar');bar.style.width=100*x.shelf/max+'%';
-  stats.append(el('h3','',x.venue+' · на полке '+x.shelf),bar,el('div','st','Желаемое '+x.wish+' · Миксы '+x.mixes+' · Архив '+x.archive+' · Эксперименты '+x.exp),el('div','sub','Голосов '+x.votes+' · Комментариев '+x.comments+' · Средняя '+x.avg))
- });
- const l=group('Активность и журнал'),v=el('select'),a=el('select'),q=el('input'),from=el('input'),to=el('input'),box=el('div');
- fill(v,venues.concat('Сеть'),'Вся сеть');fill(a,Object.values(actions),'Все действия');q.placeholder='Имя, Telegram ID или запись';from.type=to.type='date';
- l.append(v,a,q,el('label','','С даты'),from,el('label','','По дату'),to,box);
- function render(){
-  const matches=r.logs.filter(x=>(!v.value||v.value===x.venue)&&(!a.value||a.value===actions[x.action])&&(!from.value||+new Date(x.date)>=+new Date(from.value+'T00:00:00'))&&(!to.value||+new Date(x.date)<=+new Date(to.value+'T23:59:59.999'))&&JSON.stringify(x).toLowerCase().includes(q.value.toLowerCase()));
-  const changes=matches.filter(x=>!['login','logout'].includes(x.action));
-  const added=changes.filter(x=>x.action==='add'||(x.action==='mixSave'&&!x.before)).length;
-  const removed=changes.filter(x=>['del','mixDel'].includes(x.action)).length;
-  const counts=new Map();
-  for(const x of matches){const k=x.name+' · '+x.uid;counts.set(k,(counts.get(k)||0)+1)}
-  box.replaceChildren(el('h3','','Событий · '+matches.length));
-  box.append(el('p','sub','Новых карточек и миксов через добавление · '+added+' · Удалено · '+removed));counts.forEach((n,k)=>box.append(el('div','sub',k+' — '+n)));
-  for(const venue of venues){
-   const list=matches.filter(x=>x.venue===venue);
-   if(list.length)box.append(el('p','',venue+' · '+list.length+' · '+dateText(list[0].date)))
-  }
-  let offset=0;
-  function more(){
-   matches.slice(offset,offset+30).forEach(x=>{
-    const f=el('details');
-    f.append(el('summary','',dateText(x.date)+' · '+x.venue+' · '+(actions[x.action]||x.action)+' · '+x.name),el('pre','',x.uid+' · '+x.target+'\nДо: '+(x.before||'—')+'\nПосле: '+(x.after||'—')));box.append(f)
-   });
-   offset+=30;if(matches.length>offset){const b=mk('Ещё',()=>{b.remove();more()});box.append(b)}
-  }more()
- }
- ;[q,a,v,from,to].forEach(x=>x.oninput=render);render();
- const access=group('Доступ и пароли');
- function task(op,d,text){choose(text,[['Подтвердить',()=>run(async()=>{await rpc(op,d);await showPanel();note('Готово')})],['Отмена']])}
- venues.forEach(venue=>{
-  const pw=el('input');pw.type='password';pw.autocomplete='new-password';pw.placeholder='Новый пароль · от 10 символов';
-  const last=r.logs.find(x=>x.venue===venue&&x.action==='login');
-  access.append(el('h3','',venue),el('p','sub','Последний вход · '+(last?dateText(last.date):'—')),pw,mk('Сменить пароль',()=>task('password',{venue,pass:pw.value},'Сменить пароль и завершить все входы '+venue+'?')),mk('Завершить все',()=>task('revoke',{venue,sid:'all'},'Завершить все входы '+venue+'?')));
-  r.sessions.filter(x=>x.venue===venue).forEach(x=>access.append(el('p','',x.name+' · '+x.uid+' · до '+dateText(x.expires)),mk('Завершить',()=>task('revoke',{venue,sid:x.sid},'Завершить вход '+x.name+'?'))))
- });
- const cat=group('Общий каталог');cat.append(mk('Открыть каталог',()=>run(async()=>{await enter('London');catForm()})),el('p','sub','Откроется через London. Изменения видны во всей сети.'));
- const backups=group('Резервные копии');backups.append(mk('Создать копию',()=>task('backup',{},'Сохранить копию всей таблицы?')),el('p','sub','Последние 14 копий'));
- r.copies.forEach(x=>{const link=el('a','',dateText(x.stamp));link.href='https://docs.google.com/spreadsheets/d/'+x.id+'/edit';link.target='_blank';link.rel='noopener';backups.append(link,el('br'))})
-}
-function el(t, c, x) { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
-function mk(text, fn, pri) { const b = el('button', 'btn' + (pri ? ' pri' : ''), text); b.onclick = fn; return b; }
-function fill(sel, items, ph) {
-  sel.textContent = '';
-  const o = el('option', '', ph); o.value = ''; sel.appendChild(o);
-  items.forEach(i => { const x = el('option', '', i); x.value = i; sel.appendChild(x); });
-}
-function seg(id, items, cb) {
-  const box = $(id);
-  items.forEach(v => {
-    const b = el('button', '', v); b.type = 'button';
-    b.onclick = () => { clearSeg(id); b.classList.add('on'); cb(v); };
-    box.appendChild(b);
-  });
-}
-function clearSeg(id) { Array.prototype.forEach.call($(id).children, c => c.classList.remove('on')); }
-function sv(i) { i.nextElementSibling.textContent = i.value; }
-function note(t) { const n = $('toast'); n.textContent = t; n.style.display = 'block'; setTimeout(() => n.style.display = 'none', 3500); }
+const memoryKey = 'dym-session-v2';
 
-function buildCat(extra) {
-  EXTRA = extra || [];
-  CAT = Object.create(null);
-  Object.keys(CATALOG).forEach(b => CAT[b] = CATALOG[b].slice());
-  EXTRA.forEach(x => {
-    const key = Object.keys(CAT).find(k => k.toLowerCase() === x.brand.toLowerCase()) || x.brand;
-    if (!CAT[key]) CAT[key] = [];
-    if (x.line && CAT[key].indexOf(x.line) < 0) CAT[key].push(x.line);
+let session = {
+  venue: '',
+  token: ''
+};
+
+let data = [];
+let mixes = [];
+let catalog = [];
+let CAT = Object.create(null);
+
+let me = {};
+let root = false;
+let active = false;
+let busy = false;
+let polling = false;
+let rev = '';
+
+let tab = 'shelf';
+let wsub = 'order';
+
+let sbrand = '';
+let wbrand = '';
+
+let namesOnly = false;
+let flat = {};
+
+let GL = null;
+let glb = '';
+let glq = '';
+
+const filt = {
+  q: '',
+  d: '',
+  t: ''
+};
+
+let wq = '';
+
+try {
+  namesOnly =
+    localStorage.getItem('dymNames') === '1';
+
+  flat = JSON.parse(
+    localStorage.getItem('flat') || '{}'
+  );
+} catch (e) {}
+
+
+// ==========================================
+// ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+// ==========================================
+
+function el(tag, cls, text) {
+  const x = document.createElement(tag);
+
+  if (cls) x.className = cls;
+
+  if (text !== undefined) {
+    x.textContent = text;
+  }
+
+  return x;
+}
+
+function mk(text, fn, primary = false) {
+  const b = el(
+    'button',
+    primary ? 'btn pri' : 'btn',
+    text
+  );
+
+  b.type = 'button';
+
+  b.onclick = fn;
+
+  return b;
+}
+
+function bigBtn(text, fn) {
+  const b = mk(text, fn, true);
+
+  b.classList.add('wide');
+
+  return b;
+}
+
+function input(placeholder, value = '') {
+  const x = el('input');
+
+  x.placeholder = placeholder;
+  x.value = value || '';
+
+  return x;
+}
+
+function select(items, placeholder, value = '') {
+  const x = el('select');
+
+  x.appendChild(
+    new Option(placeholder, '')
+  );
+
+  items.forEach(item => {
+    x.appendChild(
+      new Option(item, item)
+    );
   });
+
+  x.value = value || '';
+
+  return x;
 }
-function brandList() { return Object.keys(CAT).sort((a, b) => a.localeCompare(b)); }
-function refillBrands() {
-  const sel = $('brand'), v = sel.value, lv = $('line').value;
-  fill(sel, brandList(), 'Выбери бренд');
-  if (v && CAT[v]) { sel.value = v; onBrand(); $('line').value = lv; }
+
+function addField(parent, title, field) {
+  parent.append(
+    el('label', '', title),
+    field
+  );
+
+  return field;
 }
-function onBrand() {
-  const l = (CAT[$('brand').value] || []).slice().sort((a, b) => (b === 'Classic') - (a === 'Classic'));
-  fill($('line'), l, l.length ? 'Выбери линейку' : 'У бренда нет линеек');
-  $('line').disabled = !l.length;
+
+function buttons(...items) {
+  const row = el('div', 'btns');
+
+  row.append(...items);
+
+  return row;
 }
-function choose(text, opts) {
-  const o = $('ov2'), s = $('sheet2'); s.textContent = '';
-  s.appendChild(el('p', '', text));
-  opts.forEach(p => {
-    const b = el('button', 'btn', p[0]); b.style.cssText = 'width:100%;margin:4px 0';
-    b.onclick = () => { o.style.display = 'none'; if (p[1]) p[1](); };
+
+function empty(parent, text = 'Пока пусто') {
+  parent.appendChild(
+    el('div', 'empty', text)
+  );
+}
+
+let toastTimer;
+
+function note(text, success = false) {
+  clearTimeout(toastTimer);
+
+  const n = $('toast');
+
+  n.textContent = text;
+
+  n.style.background = success
+    ? '#278047'
+    : '#c73737';
+
+  n.hidden = false;
+
+  toastTimer = setTimeout(() => {
+    n.hidden = true;
+  }, 4000);
+}
+
+function modal(title) {
+  const s = $('sheet');
+
+  s.replaceChildren();
+
+  s.appendChild(
+    el('h3', '', title)
+  );
+
+  $('modal').hidden = false;
+
+  s.scrollTop = 0;
+
+  return s;
+}
+
+function closeModal() {
+  $('modal').hidden = true;
+}
+
+function choose(text, options) {
+  const s = $('confirmSheet');
+
+  s.replaceChildren(
+    el('h3', '', text)
+  );
+
+  options.forEach(([title, action]) => {
+    const b = mk(title, () => {
+      $('confirmBox').hidden = true;
+
+      if (action) action();
+    });
+
+    b.classList.add('wide');
+
     s.appendChild(b);
   });
-  o.style.display = 'flex';
+
+  $('confirmBox').hidden = false;
 }
-function card(t, o) {
-  const c = el('div', 'card'), r = el('div', 'row'), l = el('div');
-  l.appendChild(el('div', 'sub', t.line ? t.brand + ' · ' + t.line : t.brand));
-  l.appendChild(el('div', 'ttl', t.name)); r.appendChild(l);
-  if (o.tier && t.tier) r.appendChild(el('div', 'tier t' + t.tier, t.tier));
-  c.appendChild(r);
-  if (o.note) c.appendChild(el('div', 'sub', o.note));
-  if (o.info) {
-    let box = c;
-    if (o.fold) { box = el('details'); box.appendChild(el('summary', '', 'Подробнее')); c.appendChild(box); }
-    box.appendChild(el('div', 'sub', [t.dir, t.flavor].filter(Boolean).join(' · ')));
-    if (t.n) box.appendChild(el('div', 'st', 'Оценка ' + t.score.toFixed(1) + '/10 · оценок: ' + t.n));
-    if (t.com.length) {
-      const d = el('details'); d.appendChild(el('summary', '', 'Комментарии'));
-      t.com.forEach(x => d.appendChild(el('p', 'cm', x)));
-      box.appendChild(d);
+
+function confirmAction(text, action) {
+  choose(text, [
+    ['Подтвердить', action],
+    ['Отмена']
+  ]);
+}
+
+function dateText(value) {
+  return new Date(value).toLocaleString('ru-RU');
+}
+
+function isNew(t) {
+  return t.ts &&
+    Date.now() - t.ts < 7 * 86400000;
+}
+
+
+// ==========================================
+// ТЕМЫ ЗАВЕДЕНИЙ
+// ==========================================
+
+function theme(v) {
+  document.documentElement.dataset.v = v;
+
+  if (tg) {
+    try {
+      const css = getComputedStyle(
+        document.documentElement
+      );
+
+      tg.setHeaderColor(
+        css.getPropertyValue('--head').trim()
+      );
+
+      tg.setBackgroundColor(
+        css.getPropertyValue('--bg').trim()
+      );
+    } catch (e) {}
+  }
+}
+
+function screen(id) {
+  active = id === 'app';
+
+  $('gate').hidden = id !== 'gate';
+  $('panel').hidden = id !== 'panel';
+  $('app').hidden = !active;
+  $('nav').hidden = !active;
+
+  closeModal();
+
+  $('confirmBox').hidden = true;
+
+  theme(active ? session.venue : '');
+
+  window.scrollTo(0, 0);
+}
+
+
+// ==========================================
+// РАБОТА С СЕРВЕРОМ
+// ==========================================
+
+async function rpc(op, d = {}) {
+  const requestToken = session.token;
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(() => {
+    controller.abort();
+  }, 45000);
+
+  try {
+    const response = await fetch(API, {
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+
+      body: JSON.stringify({
+        initData: tg?.initData || '',
+        ...session,
+        rev: rev,
+        op: op,
+        d: d
+      }),
+
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw Error(
+        'Ошибка сервера ' + response.status
+      );
     }
+
+    const result = await response.json();
+
+    if (!result.ok) {
+      if (result.error === 'SESSION') {
+        if (session.token === requestToken) {
+          reset();
+        }
+
+        throw Error(
+          'Сессия завершена. Войдите заново'
+        );
+      }
+
+      if (result.error === 'CONFLICT') {
+        throw Error(
+          'Данные изменились. Сохраните черновик, ' +
+          'закройте форму и нажмите ↻'
+        );
+      }
+
+      throw Error(
+        result.error || 'Ошибка сервера'
+      );
+    }
+
+    return result.data;
+
+  } finally {
+    clearTimeout(timer);
   }
-  if (o.btns && o.btns.length) {
-    const b = el('div', 'btns');
-    o.btns.forEach(p => { const k = el('button', 'btn' + (p[2] ? ' pri' : ''), p[0]); k.onclick = p[1]; b.appendChild(k); });
-    c.appendChild(b);
+}
+
+async function run(fn) {
+  if (busy) return;
+
+  busy = true;
+
+  document.body.classList.add('busy');
+
+  try {
+    await fn();
+
+  } catch (e) {
+    const message = e.name === 'AbortError'
+      ? 'Сервер долго отвечает. Проверьте данные перед повтором'
+      : e.message;
+
+    note(message);
+
+    if (!$('gate').hidden) {
+      $('info').textContent = message;
+      $('retry').hidden = false;
+    }
+
+  } finally {
+    busy = false;
+
+    document.body.classList.remove('busy');
+
+    $('splash').hidden = true;
   }
-  return c;
 }
 
-function draw() {
-  if(tab==='gl'&&me.venue!=='London')tab='shelf';
-  if(!active)return;
-  if(tab==='gl'&&me.venue!=='London')tab='shelf';
-  const nav = $('nav'); nav.textContent = '';
-  [['shelf', 'Полка'], ['mix', 'Миксы'], ['exp', 'Опыты'], ['wish', 'Желаемое'], ['arch', 'Архив']].forEach(p => {
-    const b = el('button', tab === p[0] ? 'on' : '', p[1]);
-    b.onclick = () => { if (tab === p[0]) { sbrand = ''; wbrand = ''; } tab = p[0]; draw(); };
-    const paths={shelf:'M3 7l9-4 9 4-9 4z M3 12l9 4 9-4M3 17l9 4 9-4',mix:'M4 4l16 16M4 20L20 4M14 4h6v6M14 20h6v-6',exp:'M8 3h8M10 3v7L4 20h16l-6-10V3M8 14h8',wish:'M12 21L3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z',arch:'M3 4h18v5H3zM5 9v11h14V9M10 13h4'};
-    b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+paths[p[0]]+'"/></svg>');
-    nav.appendChild(b);
+function call(op, d, after) {
+  run(async () => {
+    await rpc(op, d);
+
+    closeModal();
+
+    const result = await rpc('getAll');
+
+    applyAll(result);
+
+    if (after) after();
+
+    note('Сохранено', true);
   });
-  const m = $('main'); m.textContent = '';
-  ({ shelf: vShelf, mix: vMix, exp: vExp, wish: vWish, arch: vArch, gl: vGl })[tab](m);
 }
 
-function bigBtn(text, fn) { const b = el('button', 'btn pri', text); b.style.cssText = 'width:100%;margin:10px 0'; b.onclick = fn; return b; }
+function applyAll(r) {
+  data = r.items || [];
+  mixes = r.mixes || [];
+  catalog = r.catalog || [];
 
-function addBar(text, fn, key) {
-  const r = el('div', 'row'), a = bigBtn(text, fn);
-  a.style.cssText = 'flex:1;margin:10px 0';
-  r.style.alignItems = 'center';
-  const f = mk(flat[key] ? '▦ Бренды' : '☰ Карточки', () => {
-    flat[key] = !flat[key]; sbrand = ''; wbrand = '';
-    try { localStorage.setItem('flat', JSON.stringify(flat)); } catch (e) {}
-    draw();
+  me = r.me;
+  root = !!me.root;
+  rev = r.rev;
+
+  buildCatalog();
+
+  $('me').textContent = me.name;
+  $('place').textContent = me.venue;
+
+  $('glink').hidden =
+    me.venue !== 'London';
+
+  $('manage').hidden = !root;
+
+  draw();
+}
+
+function refreshNow() {
+  run(async () => {
+    applyAll(
+      await rpc('getAll')
+    );
+
+    note('Данные обновлены', true);
   });
-  f.style.cssText = 'white-space:nowrap;margin:10px 0';
-  r.append(a, f);
-  return r;
 }
 
-const isNewT = t => t.ts && Date.now() - t.ts < 7 * 864e5;
 
-function logo(b) {
-  const d = el('div', 'lg');
-  let h = 0;
-  for (const ch of b) h = (h * 31 + ch.charCodeAt(0)) % 360;
-  d.style.background = 'hsl(' + h + ',40%,34%)';
-  d.textContent = b.charAt(0).toUpperCase();
-  const img = new Image();
-  img.onload = () => { d.textContent = ''; d.style.background = '#fff'; d.appendChild(img); };
-  img.src = 'logos/' + encodeURIComponent(b.toLowerCase().replace(/\s+/g, '-')) + '.png';
-  return d;
+// ==========================================
+// АВТООБНОВЛЕНИЕ
+// ==========================================
+
+function canPoll() {
+  return active &&
+    !document.hidden &&
+    $('modal').hidden &&
+    $('confirmBox').hidden &&
+    !document.activeElement.matches(
+      'input,textarea,select'
+    ) &&
+    !document.querySelector(
+      '#main details[open]'
+    );
 }
 
-function brandGrid(items, pick) {
-  const by = Object.create(null);
-  items.forEach(t => (by[t.brand] = by[t.brand] || []).push(t));
-  const g = el('div', namesOnly?'grid names':'grid');
-  Object.keys(by).sort((a, b) => a.localeCompare(b)).forEach(n => {
-    const c = el('div', 'bc');
-    c.onclick = () => pick(n);
-    if(!namesOnly)c.append(logo(n)); c.append(el('div', 'n', n), el('div', 'c', by[n].length + ' поз.'));
-    if (by[n].some(isNewT)) c.appendChild(el('div', 'nw', 'NEW'));
-    g.appendChild(c);
-  });
-  return g;
-}
+async function poll() {
+  if (!canPoll() || busy || polling) return;
 
-function vShelf(m) {
-  const all = data.filter(t => t.status === 'shelf');
-  const item = t => card(t, { info: 1, tier: 1, note: isNewT(t) ? '🆕 Новое' : '', btns: [
-    ['Оценить', () => openForm('rate', t)],
-    ['Изменить', () => openForm('editFull', t)],
-    ['Убрать', () => choose('Убрать «' + t.name + '» с полки. Добавить в список желаемого (Заказать)?', [
-      ['Да, в желаемое', () => call('remove', { id: t.id, toWish: 1 })],
-      ['Нет, в архив', () => call('remove', { id: t.id, toWish: 0 })],
-      ['Отмена']])]
-  ] });
+  polling = true;
 
-  if (sbrand) {
-    const items = all.filter(t => t.brand === sbrand).sort((a, b) => b.score - a.score);
-    if (!items.length) { sbrand = ''; draw(); return; }
-    const top = el('div', 'btns');
-    top.appendChild(mk('← Все бренды', () => { sbrand = ''; draw(); }));
-    if(me.venue==='London') top.appendChild(mk('📖 О бренде', () => openGlBrand(sbrand)));
-    m.append(top, el('h3', '', sbrand), bigBtn('+ Добавить табак', () => openForm('shelf', null, sbrand)));
-    items.forEach(t => m.appendChild(item(t)));
-    return;
+  const oldRev = rev;
+  const oldVenue = session.venue;
+
+  try {
+    const r = await rpc('poll');
+
+    if (
+      !r.same &&
+      canPoll() &&
+      !busy &&
+      oldRev === rev &&
+      oldVenue === session.venue
+    ) {
+      applyAll(r);
+    }
+
+  } catch (e) {
+    note(e.message);
+
+  } finally {
+    polling = false;
   }
+}
 
-  m.appendChild(addBar('+ Добавить табак', () => openForm('shelf'), 'shelf'));
-  const q = el('input'), f = el('div', 'row'), fd = el('select'), ft = el('select'), box = el('div');
-  q.placeholder = 'Поиск по всем брендам'; q.value = filt.q;
-  fill(fd, DIRS, 'Все направления'); fill(ft, TIERS, 'Все тиры'); fd.value = filt.d; ft.value = filt.t;
-  const lst = () => {
-    box.textContent = '';
-    const s = filt.q.trim().toLowerCase();
-    if (!flat.shelf && !s && !filt.d && !filt.t) {
-      if (!all.length) { box.appendChild(el('div', 'empty', 'На полке пусто')); return; }
-      box.appendChild(brandGrid(all, n => { sbrand = n; draw(); }));
+setInterval(poll, 30000);
+
+document.addEventListener(
+  'visibilitychange',
+  poll
+);
+
+
+// ==========================================
+// АВТОРИЗАЦИЯ
+// ==========================================
+
+function remember(type) {
+  try {
+    localStorage.removeItem(memoryKey);
+    sessionStorage.removeItem(memoryKey);
+
+    if (type) {
+      const store = type === 'long'
+        ? localStorage
+        : sessionStorage;
+
+      store.setItem(
+        memoryKey,
+        JSON.stringify(session)
+      );
+    }
+
+  } catch (e) {
+    note('Не удалось запомнить вход');
+  }
+}
+
+function reset() {
+  session = {
+    venue: '',
+    token: ''
+  };
+
+  rev = '';
+
+  data = [];
+  mixes = [];
+  catalog = [];
+
+  me = {};
+  root = false;
+
+  remember();
+
+  $('main').replaceChildren();
+  $('panel').replaceChildren();
+
+  $('signin').hidden = false;
+  $('pass').value = '';
+  $('info').textContent = '';
+  $('retry').hidden = true;
+
+  screen('gate');
+}
+
+function togglePass(button) {
+  const p = $('pass');
+
+  p.type = p.type === 'password'
+    ? 'text'
+    : 'password';
+
+  button.textContent = p.type === 'password'
+    ? 'Показать'
+    : 'Скрыть';
+}
+
+$('signin').onsubmit = e => {
+  e.preventDefault();
+
+  run(async () => {
+    $('info').textContent = 'Выполняется вход…';
+
+    session = await rpc('login', {
+      login: $('login').value.trim(),
+      pass: $('pass').value,
+      remember: $('keep').checked
+    });
+
+    $('pass').value = '';
+
+    remember(
+      $('keep').checked ? 'long' : 'short'
+    );
+
+    await enter(session.venue);
+  });
+};
+
+async function enter(v) {
+  session.venue = v;
+
+  theme(v);
+
+  $('splash').hidden = false;
+
+  const [r] = await Promise.all([
+    rpc('getAll'),
+
+    new Promise(resolve =>
+      setTimeout(resolve, 750)
+    )
+  ]);
+
+  tab = 'shelf';
+  wsub = 'order';
+
+  sbrand = '';
+  wbrand = '';
+
+  wq = '';
+  glb = '';
+  glq = '';
+
+  Object.assign(filt, {
+    q: '',
+    d: '',
+    t: ''
+  });
+
+  screen('app');
+
+  applyAll(r);
+}
+
+function leave() {
+  confirmAction(
+    'Выйти из ' + session.venue + '?',
+
+    () => run(async () => {
+      await rpc('logout');
+
+      if (root) {
+        await showPanel();
+      } else {
+        reset();
+      }
+    })
+  );
+}
+
+function start() {
+  run(async () => {
+    const who = await rpc('hello');
+
+    root = !!who.root;
+
+    if (root) {
+      await showPanel();
       return;
     }
-    const r = all.filter(t => (!filt.d || t.dir === filt.d) && (!filt.t || t.tier === filt.t) &&
-      (t.brand + ' ' + t.line + ' ' + t.name + ' ' + t.flavor).toLowerCase().includes(s))
-      .sort((a, b) => b.score - a.score);
-    if (!r.length) { box.appendChild(el('div', 'empty', 'Ничего не найдено')); return; }
-    r.forEach(t => box.appendChild(item(t)));
-  };
-  q.oninput = () => { filt.q = q.value; lst(); };
-  fd.onchange = () => { filt.d = fd.value; lst(); };
-  ft.onchange = () => { filt.t = ft.value; lst(); };
-  f.append(fd, ft);
-  const search=el('div','row');search.append(q);if(!flat.shelf)search.append(brandMode());m.append(search,f,box);
-  lst();
-}
 
-function vMix(m) {
-  m.appendChild(bigBtn('+ Создать микс', () => mixForm()));
-  if (!mixes.length) m.appendChild(el('div', 'empty', 'Миксов пока нет'));
-  mixes.forEach(x => {
-    const c = el('div', 'card');
-    c.appendChild(el('div', 'ttl', x.name));
-    c.appendChild(el('div', 'sub', 'Автор: ' + x.author));
-    c.appendChild(el('div', 'st', x.n ? 'Рейтинг ' + x.score.toFixed(1) + '/10 · оценок: ' + x.n : 'Пока без оценок'));
-    const b = el('div', 'btns');
-    b.appendChild(mk('Открыть', () => mixView(x.id)));
-    if (me.admin) b.appendChild(mk('Изменить', () => mixForm(x)));
-    c.appendChild(b); m.appendChild(c);
-  });
-}
+    try {
+      session = JSON.parse(
+        localStorage.getItem(memoryKey) ||
+        sessionStorage.getItem(memoryKey) ||
+        'null'
+      ) || session;
 
-function sheetm() { const s = $('sheetm'); s.textContent = ''; $('ovm').style.display = 'flex'; return s; }
-function closeM() { $('ovm').style.display = 'none'; }
+    } catch (e) {}
 
-function mixView(id) {
-  const x = mixes.find(m => m.id === id);
-  if (!x) return;
-  const s = sheetm();
-  s.appendChild(el('h3', '', x.name));
-  s.appendChild(el('div', 'sub', 'Автор: ' + x.author));
-  x.parts.forEach(p => {
-    const c = el('div', 'card');
-    c.appendChild(el('div', 'ttl', p.p + '% · ' + p.n));
-    c.appendChild(el('div', 'sub', (p.line ? p.brand + ' · ' + p.line : p.brand) + (p.on ? '' : ' · нет на полке')));
-    s.appendChild(c);
-  });
-  s.appendChild(el('div', 'st', x.n ? 'Рейтинг ' + x.score.toFixed(1) + '/10 · оценок: ' + x.n : 'Пока без оценок'));
-  if (x.com.length) {
-    const d = el('details'); d.appendChild(el('summary', '', 'Комментарии'));
-    x.com.forEach(c => d.appendChild(el('p', 'cm', c)));
-    s.appendChild(d);
-  }
-  s.appendChild(el('label', '', 'Моя оценка'));
-  const rg = el('div', 'rng'), inp = el('input'), val = el('b', '', String(x.my || 5));
-  inp.type = 'range'; inp.min = 1; inp.max = 10; inp.value = x.my || 5;
-  inp.oninput = () => val.textContent = inp.value;
-  rg.append(inp, val); s.appendChild(rg);
-  const cm = el('textarea'); cm.placeholder = 'Комментарий'; cm.value = x.myc || ''; s.appendChild(cm);
-  const b1 = el('div', 'btns');
-  b1.append(mk('Закрыть', closeM), mk('Сохранить оценку', () => call('mixRate', { id: x.id, score: inp.value, comment: cm.value.trim() }, closeM), 1));
-  s.appendChild(b1);
-  if (x.mine || me.admin) {
-    const b2 = el('div', 'btns');
-    if (me.admin) b2.appendChild(mk('Изменить микс', () => mixForm(x)));
-    b2.appendChild(mk('Удалить микс', () => choose('Удалить микс «' + x.name + '»?', [
-      ['Удалить', () => call('mixDel', { id: x.id }, closeM)], ['Отмена']])));
-    s.appendChild(b2);
-  }
-}
+    if (
+      session.token &&
+      venues.includes(session.venue)
+    ) {
+      await enter(session.venue);
 
-function mixForm(x) {
-  const shelf = data.filter(t => t.status === 'shelf').sort((a, b) => (a.brand + a.name).localeCompare(b.brand + b.name));
-  if (!x && shelf.length < 2) { note('Для микса нужно минимум два табака на полке'); return; }
-  const s = sheetm();
-  s.appendChild(el('h3', '', x ? 'Изменить микс' : 'Новый микс'));
-  const rows = el('div'), sum = el('div', 'st'), err = el('div');
-  err.style.cssText = 'color:#e5534b;text-align:center;font-size:14px;min-height:18px;margin-top:8px';
-  const upd = () => {
-    let t = 0;
-    Array.prototype.forEach.call(rows.querySelectorAll('input'), i => t += Number(i.value) || 0);
-    sum.textContent = 'Сумма: ' + t + '% · осталось ' + (100 - t) + '%';
-    sum.style.color = t === 100 ? '#3fb950' : '#e8a33d';
-  };
-  const addRow = (tid, p) => {
-    const r = el('div', 'row'), sel = el('select'), inp = el('input'), rm = el('button', 'btn', '✕');
-    r.style.alignItems = 'center';
-    sel.style.cssText = 'flex:1;min-width:0';
-    const opts = shelf.map(t => [t.id, t.brand + (t.line ? ' ' + t.line : '') + ' — ' + t.name]);
-    if (tid && !shelf.some(t => t.id === tid)) {
-      const o = x.parts.find(q => q.t === tid);
-      opts.push([tid, (o ? o.n : '?') + ' (нет на полке)']);
+    } else {
+      reset();
     }
-    sel.appendChild(Object.assign(el('option', '', 'Выбери табак'), { value: '' }));
-    opts.forEach(o => sel.appendChild(Object.assign(el('option', '', o[1]), { value: o[0] })));
-    sel.value = tid || '';
-    inp.type = 'number'; inp.min = 1; inp.max = 100; inp.placeholder = '%'; inp.value = p || '';
-    inp.style.width = '76px'; inp.oninput = upd;
-    rm.onclick = () => { r.remove(); upd(); };
-    r.append(sel, inp, rm); rows.appendChild(r); upd();
-  };
-  (x ? x.parts : [{}, {}]).forEach(p => addRow(p.t, p.p));
-  const eq = () => {
-    const ins = rows.querySelectorAll('input'), n = ins.length;
-    Array.prototype.forEach.call(ins, (i, k) => i.value = Math.floor(100 / n) + (k < 100 % n ? 1 : 0));
-    upd();
-  };
-  const save = () => {
-    const parts = Array.prototype.map.call(rows.children, r => ({
-      t: r.querySelector('select').value, p: Number(r.querySelector('input').value) }));
-    const ids = parts.map(p => p.t);
-    let e = '', t = 0;
-    parts.forEach(p => t += p.p);
-    if (parts.length < 2) e = 'Нужно минимум два вкуса';
-    else if (ids.some(i => !i)) e = 'Выбери табак в каждой строке';
-    else if (new Set(ids).size !== ids.length) e = 'Один табак выбран дважды';
-    else if (parts.some(p => !(p.p >= 1 && p.p <= 100) || p.p % 1 !== 0)) e = 'Проценты: целые числа от 1 до 100';
-    else if (t !== 100) e = 'Сумма должна быть ровно 100% (сейчас ' + t + '%)';
-    if (e) { err.textContent = e; return; }
-    call('mixSave', { id: x && x.id, parts: parts }, closeM);
-  };
-  const tools = el('div', 'btns'), fin = el('div', 'btns');
-  tools.append(mk('+ Вкус', () => addRow()), mk('Поровну', eq));
-  fin.append(mk('Отмена', closeM), mk('Сохранить', save, 1));
-  s.append(rows, sum, tools, err, fin);
+  });
+}
+
+
+// ==========================================
+// КАТАЛОГ БРЕНДОВ
+// ==========================================
+
+function buildCatalog() {
+  CAT = Object.create(null);
+
+  catalog.forEach(x => {
+    const brand =
+      Object.keys(CAT).find(k =>
+        k.toLowerCase() ===
+        x.brand.toLowerCase()
+      ) || x.brand;
+
+    if (!CAT[brand]) {
+      CAT[brand] = [];
+    }
+
+    if (
+      x.line &&
+      !CAT[brand].includes(x.line)
+    ) {
+      CAT[brand].push(x.line);
+    }
+  });
+}
+
+function brandList() {
+  return Object.keys(CAT)
+    .sort((a, b) => a.localeCompare(b));
 }
 
 function catForm() {
-  const s = sheetm();
-  s.appendChild(el('h3', '', 'Бренды и линейки'));
-  const sel = el('select'), nb = el('input'), ln = el('input'), err = el('div');
-  err.style.cssText = 'color:#e5534b;text-align:center;font-size:14px;min-height:18px;margin-top:8px';
-  fill(sel, brandList(), '➕ Новый бренд');
-  nb.placeholder = 'Название нового бренда';
-  ln.placeholder = 'Линейка (для нового бренда необязательно)';
-  sel.onchange = () => { nb.style.display = sel.value ? 'none' : ''; };
-  s.append(el('label', '', 'Бренд'), sel, nb, el('label', '', 'Линейка'), ln, err);
-  const refresh = () => rpc('getAll').then(r => { applyAll(r); catForm(); });
-  const add = () => {
-    const brand = (sel.value || nb.value).trim(), line = ln.value.trim();
-    const have = Object.keys(CAT).find(k => k.toLowerCase() === brand.toLowerCase());
-    let e = '';
-    if (!brand) e = 'Впиши название бренда';
-    else if (!sel.value && have) e = 'Такой бренд уже есть, выбери его в списке';
-    else if (sel.value && !line) e = 'Впиши название линейки';
-    else if (have && line && CAT[have].some(x => x.toLowerCase() === line.toLowerCase())) e = 'Такая линейка уже есть';
-    if (e) { err.textContent = e; return; }
-    err.textContent = 'Сохраняю...';
-    err.textContent='';run(async()=>{await rpc('catAdd',{brand:have||brand,line});await refresh()});
+  const s = modal('Бренды и линейки');
+
+  const sel = select(
+    brandList(),
+    'Новый бренд'
+  );
+
+  const nb = input(
+    'Название нового бренда'
+  );
+
+  const ln = input(
+    'Название линейки'
+  );
+
+  addField(s, 'Бренд', sel);
+
+  s.appendChild(nb);
+
+  addField(s, 'Линейка', ln);
+
+  sel.onchange = () => {
+    nb.hidden = !!sel.value;
   };
-  const b1 = el('div', 'btns');
-  b1.append(mk('Закрыть', closeM), mk('Добавить', add, 1));
-  s.appendChild(b1);
-  if (me.root && EXTRA.length) {
-    s.append(mk('Удалить выбранный бренд целиком',()=>{
-      const brand=sel.value;
-      if(!brand)return note('Выберите бренд в списке');
-      choose('Убрать «'+brand+'» и все его линейки из справочника всей сети? Карточки останутся.',[
-        ['Удалить бренд',()=>run(async()=>{await rpc('catBrand',{brand});await refresh()})],['Отмена']])
-    }));
-    s.appendChild(el('label', '', 'Общий каталог · удаление не меняет карточки'));
-    EXTRA.forEach(x => {
-      const name = x.line ? x.brand + ' · ' + x.line : x.brand;
+
+  function add() {
+    const brand =
+      (sel.value || nb.value).trim();
+
+    const line = ln.value.trim();
+
+    if (!brand) {
+      return note('Введите название бренда');
+    }
+
+    if (sel.value && !line) {
+      return note('Введите название линейки');
+    }
+
+    call('catAdd', {
+      brand,
+      line
+    }, catForm);
+  }
+
+  s.appendChild(
+    buttons(
+      mk('Закрыть', closeModal),
+      mk('Добавить', add, true)
+    )
+  );
+
+  if (root) {
+    s.appendChild(
+      bigBtn('Удалить выбранный бренд', () => {
+        if (!sel.value) {
+          return note('Выберите бренд');
+        }
+
+        const brand = sel.value;
+
+        confirmAction(
+          'Удалить бренд «' + brand +
+          '» и все его линейки из общего каталога?',
+
+          () => call(
+            'catBrand',
+            { brand },
+            catForm
+          )
+        );
+      })
+    );
+
+    s.appendChild(
+      el('h3', '', 'Общий каталог')
+    );
+
+    catalog.forEach(x => {
       const r = el('div', 'row');
-      r.style.cssText = 'align-items:center;margin:6px 0';
-      r.append(el('div', '', name), mk('✕', () => choose('Удалить «' + name + '» из списка?', [
-        ['Удалить', () => run(async()=>{await rpc('catDel',x);await refresh()})],
-        ['Отмена']])));
+
+      const title = [
+        x.brand,
+        x.line
+      ].filter(Boolean).join(' · ');
+
+      r.style.margin = '8px 0';
+
+      r.append(
+        el('div', '', title),
+
+        mk('✕', () => {
+          confirmAction(
+            'Удалить «' + title + '»?',
+
+            () => call(
+              'catDel',
+              x,
+              catForm
+            )
+          );
+        })
+      );
+
       s.appendChild(r);
     });
   }
 }
 
-function vExp(m) {
-  m.appendChild(bigBtn('+ Новый эксперимент', () => openForm('exp')));
-  const items = data.filter(t => t.exp);
-  if (!items.length) m.appendChild(el('div', 'empty', 'Пока пусто'));
-  items.forEach(t => m.appendChild(card(t, { info: 1, note: 'Сейчас: ' + LBL[t.status],
-    btns: [['Изменить', () => openForm('editFull', t)]] })));
+
+// ==========================================
+// НИЖНЕЕ МЕНЮ
+// ==========================================
+
+const tabs = [
+  ['shelf', 'Полка'],
+  ['mix', 'Миксы'],
+  ['exp', 'Опыты'],
+  ['wish', 'Желаемое'],
+  ['arch', 'Архив']
+];
+
+const icons = {
+  shelf:
+    'M3 7l9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4',
+
+  mix:
+    'M4 4l16 16 M4 20L20 4 M14 4h6v6 M14 20h6v-6',
+
+  exp:
+    'M8 3h8 M10 3v7L4 20h16l-6-10V3 M8 14h8',
+
+  wish:
+    'M12 21L3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z',
+
+  arch:
+    'M3 4h18v5H3z M5 9v11h14V9 M10 13h4'
+};
+
+function draw() {
+  if (!active) return;
+
+  if (
+    tab === 'gl' &&
+    me.venue !== 'London'
+  ) {
+    tab = 'shelf';
+  }
+
+  const nav = $('nav');
+
+  nav.replaceChildren();
+
+  tabs.forEach(([id, title]) => {
+    const button = el(
+      'button',
+      tab === id ? 'on' : ''
+    );
+
+    const svg = document.createElementNS(
+      'http://www.w3.org/2000/svg',
+      'svg'
+    );
+
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.7');
+    svg.setAttribute('stroke-linejoin', 'round');
+
+    const path = document.createElementNS(
+      'http://www.w3.org/2000/svg',
+      'path'
+    );
+
+    path.setAttribute('d', icons[id]);
+
+    svg.appendChild(path);
+
+    button.append(svg, title);
+
+    button.onclick = () => {
+      if (tab === id) {
+        sbrand = '';
+        wbrand = '';
+      }
+
+      tab = id;
+
+      draw();
+
+      window.scrollTo(0, 0);
+    };
+
+    nav.appendChild(button);
+  });
+
+  const m = $('main');
+
+  m.replaceChildren();
+
+  const views = {
+    shelf: vShelf,
+    mix: vMix,
+    exp: vExp,
+    wish: vWish,
+    arch: vArch,
+    gl: vGl
+  };
+
+  views[tab](m);
 }
 
-function vWish(m) {
-  const sw = el('div', 'seg');
-  [['order', 'Заказать'], ['try', 'Попробовать']].forEach(p => {
-    const b = el('button', wsub === p[0] ? 'on' : '', p[1]);
-    b.onclick = () => { wsub = p[0]; wbrand = ''; wq = ''; draw(); };
-    sw.appendChild(b);
-  });
-  m.appendChild(sw);
-  const all = data.filter(t => t.status === wsub);
-  const item = t => card(t, { note: isNewT(t) ? '🆕 Новое' : '', btns: [
-    wsub === 'order' ? ['На полку', () => openForm('toShelf', t), 1] : ['Попробовал', () => openForm('exp', t), 1],
-    ['Изменить', () => openForm('editBase', t)],
-    ['Убрать', () => choose('Убрать «' + t.name + '» из списка?', [['Убрать', () => call('del', { id: t.id })], ['Отмена']])]
-  ] });
 
-  if (wbrand) {
-    const items = all.filter(t => t.brand === wbrand);
-    if (!items.length) { wbrand = ''; draw(); return; }
-    const top = el('div', 'btns');
-    top.appendChild(mk('← Все бренды', () => { wbrand = ''; draw(); }));
-    if(me.venue==='London') top.appendChild(mk('📖 О бренде', () => openGlBrand(wbrand)));
-    m.append(top, el('h3', '', wbrand), bigBtn('+ Добавить', () => openForm('wish', null, wbrand)));
-    items.forEach(t => m.appendChild(item(t)));
+// ==========================================
+// ЛОГОТИПЫ БРЕНДОВ
+// ==========================================
+
+function logo(brand) {
+  const d = el('div', 'lg');
+
+  let h = 0;
+
+  for (const ch of brand) {
+    h = (
+      h * 31 + ch.charCodeAt(0)
+    ) % 360;
+  }
+
+  d.style.background =
+    'hsl(' + h + ',40%,34%)';
+
+  d.textContent =
+    brand.charAt(0).toUpperCase();
+
+  const img = new Image();
+
+  img.alt = brand;
+  img.loading = 'lazy';
+
+  img.onload = () => {
+    d.textContent = '';
+    d.style.background = '#fff';
+    d.appendChild(img);
+  };
+
+  img.src =
+    'logos/' +
+    encodeURIComponent(
+      brand
+        .toLowerCase()
+        .replace(/\s+/g, '-')
+    ) +
+    '.png';
+
+  return d;
+}
+
+function brandMode() {
+  return mk(
+    namesOnly ? 'Логотипы' : 'Названия',
+
+    () => {
+      namesOnly = !namesOnly;
+
+      try {
+        localStorage.setItem(
+          'dymNames',
+          namesOnly ? '1' : '0'
+        );
+      } catch (e) {}
+
+      draw();
+    }
+  );
+}
+
+function brandGrid(items, pick) {
+  const by = Object.create(null);
+
+  items.forEach(t => {
+    if (!by[t.brand]) {
+      by[t.brand] = [];
+    }
+
+    by[t.brand].push(t);
+  });
+
+  const grid = el(
+    'div',
+    namesOnly ? 'grid names' : 'grid'
+  );
+
+  Object.keys(by)
+    .sort((a, b) => a.localeCompare(b))
+    .forEach(name => {
+      const c = el('div', 'bc');
+
+      c.onclick = () => pick(name);
+
+      if (!namesOnly) {
+        c.appendChild(logo(name));
+      }
+
+      c.append(
+        el('div', 'n', name),
+
+        el(
+          'div',
+          'c',
+          by[name].length + ' поз.'
+        )
+      );
+
+      if (by[name].some(isNew)) {
+        c.appendChild(
+          el('div', 'nw', 'NEW')
+        );
+      }
+
+      grid.appendChild(c);
+    });
+
+  return grid;
+}
+
+function addBar(text, fn, key) {
+  const row = el('div', 'row');
+
+  const add = bigBtn(text, fn);
+
+  add.style.flex = '1';
+
+  const mode = mk(
+    flat[key] ? '▦ Бренды' : '☰ Карточки',
+
+    () => {
+      flat[key] = !flat[key];
+
+      sbrand = '';
+      wbrand = '';
+
+      try {
+        localStorage.setItem(
+          'flat',
+          JSON.stringify(flat)
+        );
+      } catch (e) {}
+
+      draw();
+    }
+  );
+
+  mode.style.whiteSpace = 'nowrap';
+
+  row.append(add, mode);
+
+  return row;
+}
+
+
+// ==========================================
+// КАРТОЧКИ
+// ==========================================
+
+function card(t, actions = [], info = true) {
+  const c = el('div', 'card');
+
+  const r = el('div', 'row');
+  const left = el('div');
+
+  left.append(
+    el(
+      'div',
+      'sub',
+      [t.brand, t.line]
+        .filter(Boolean)
+        .join(' · ')
+    ),
+
+    el('div', 'ttl', t.name)
+  );
+
+  r.appendChild(left);
+
+  if (t.tier) {
+    r.appendChild(
+      el(
+        'div',
+        'tier t' + t.tier,
+        t.tier
+      )
+    );
+  }
+
+  c.appendChild(r);
+
+  if (isNew(t)) {
+    c.appendChild(
+      el('div', 'sub', '🆕 Новое')
+    );
+  }
+
+  if (info) {
+    if (t.dir || t.flavor) {
+      c.appendChild(
+        el(
+          'div',
+          'sub',
+          [t.dir, t.flavor]
+            .filter(Boolean)
+            .join(' · ')
+        )
+      );
+    }
+
+    if (t.n) {
+      c.appendChild(
+        el(
+          'div',
+          'st',
+          'Оценка ' +
+          Number(t.score).toFixed(1) +
+          '/10 · Голосов: ' +
+          t.n
+        )
+      );
+    }
+
+    if (t.str) {
+      c.appendChild(
+        el(
+          'div',
+          'sub',
+          'Крепость: ' +
+          Number(t.str).toFixed(1)
+        )
+      );
+    }
+
+    if (t.my) {
+      c.appendChild(
+        el(
+          'div',
+          'sub',
+          'Моя оценка: ' + t.my
+        )
+      );
+    }
+
+    if (t.com?.length) {
+      const d = el('details');
+
+      d.appendChild(
+        el('summary', '', 'Комментарии')
+      );
+
+      t.com.forEach(text => {
+        d.appendChild(
+          el('p', 'cm', text)
+        );
+      });
+
+      c.appendChild(d);
+    }
+  }
+
+  if (actions.length) {
+    c.appendChild(
+      buttons(
+        ...actions.map(a =>
+          mk(a[0], a[1], a[2])
+        )
+      )
+    );
+  }
+
+  return c;
+}
+
+
+// ==========================================
+// ПОЛКА
+// ==========================================
+
+function vShelf(m) {
+  const all = data.filter(
+    t => t.status === 'shelf'
+  );
+
+  m.appendChild(
+    el('h2', '', 'Полка · ' + all.length)
+  );
+
+  function item(t) {
+    return card(t, [
+      [
+        'Оценить',
+
+        () => openForm('rate', t)
+      ],
+
+      [
+        'Изменить',
+
+        () => openForm('editFull', t)
+      ],
+
+      [
+        'Убрать',
+
+        () => choose(
+          'Куда переместить «' + t.name + '»?',
+
+          [
+            [
+              'В желаемое',
+
+              () => call('remove', {
+                id: t.id,
+                toWish: 1
+              })
+            ],
+
+            [
+              'В архив',
+
+              () => call('remove', {
+                id: t.id,
+                toWish: 0
+              })
+            ],
+
+            ['Отмена']
+          ]
+        )
+      ]
+    ]);
+  }
+
+  if (sbrand) {
+    const list = all
+      .filter(t => t.brand === sbrand)
+      .sort((a, b) => b.score - a.score);
+
+    if (!list.length) {
+      sbrand = '';
+      draw();
+      return;
+    }
+
+    const top = buttons(
+      mk('← Все бренды', () => {
+        sbrand = '';
+        draw();
+      })
+    );
+
+    if (me.venue === 'London') {
+      top.appendChild(
+        mk('О бренде', () =>
+          openGlBrand(sbrand)
+        )
+      );
+    }
+
+    m.append(
+      top,
+
+      el('h3', '', sbrand),
+
+      bigBtn(
+        '+ Добавить табак',
+
+        () => openForm(
+          'shelf',
+          null,
+          sbrand
+        )
+      )
+    );
+
+    list.forEach(t => {
+      m.appendChild(item(t));
+    });
+
     return;
   }
 
-  m.appendChild(addBar('+ Добавить', () => openForm('wish'), 'wish'));
-  const q = el('input'), box = el('div');
-  q.placeholder = 'Поиск по всем брендам'; q.value = wq;
-  const lst = () => {
-    box.textContent = '';
-    const s = wq.trim().toLowerCase();
-    if (!all.length) { box.appendChild(el('div', 'empty', 'Пока пусто')); return; }
-    if (!flat.wish && !s) { box.appendChild(brandGrid(all, n => { wbrand = n; draw(); })); return; }
-    const r = all.filter(t => (t.brand + ' ' + t.line + ' ' + t.name).toLowerCase().includes(s))
-      .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-    if (!r.length) box.appendChild(el('div', 'empty', 'Ничего не найдено'));
-    r.forEach(t => box.appendChild(item(t)));
+  m.appendChild(
+    addBar(
+      '+ Добавить табак',
+
+      () => openForm('shelf'),
+
+      'shelf'
+    )
+  );
+
+  const q = input(
+    'Поиск по всем брендам',
+    filt.q
+  );
+
+  const search = el('div', 'row');
+
+  search.appendChild(q);
+
+  if (!flat.shelf) {
+    search.appendChild(brandMode());
+  }
+
+  const fd = select(
+    DIRS,
+    'Все направления',
+    filt.d
+  );
+
+  const ft = select(
+    TIERS,
+    'Все тиры',
+    filt.t
+  );
+
+  const filters = el('div', 'row');
+
+  filters.append(fd, ft);
+
+  const box = el('div');
+
+  function render() {
+    box.replaceChildren();
+
+    const query =
+      filt.q.trim().toLowerCase();
+
+    if (!all.length) {
+      empty(box, 'На полке пусто');
+      return;
+    }
+
+    if (
+      !flat.shelf &&
+      !query &&
+      !filt.d &&
+      !filt.t
+    ) {
+      box.appendChild(
+        brandGrid(all, name => {
+          sbrand = name;
+          draw();
+          window.scrollTo(0, 0);
+        })
+      );
+
+      return;
+    }
+
+    const list = all
+      .filter(t =>
+        (!filt.d || t.dir === filt.d) &&
+
+        (!filt.t || t.tier === filt.t) &&
+
+        [
+          t.brand,
+          t.line,
+          t.name,
+          t.flavor
+        ]
+          .join(' ')
+          .toLowerCase()
+          .includes(query)
+      )
+      .sort((a, b) => b.score - a.score);
+
+    if (!list.length) {
+      empty(box, 'Ничего не найдено');
+    }
+
+    list.forEach(t => {
+      box.appendChild(item(t));
+    });
+  }
+
+  q.oninput = () => {
+    filt.q = q.value;
+    render();
   };
-  q.oninput = () => { wq = q.value; lst(); };
-  const search=el('div','row');search.append(q);if(!flat.wish)search.append(brandMode());m.append(search,box);
-  lst();
+
+  fd.onchange = () => {
+    filt.d = fd.value;
+    render();
+  };
+
+  ft.onchange = () => {
+    filt.t = ft.value;
+    render();
+  };
+
+  m.append(search, filters, box);
+
+  render();
 }
+
+
+// ==========================================
+// ЖЕЛАЕМОЕ
+// ==========================================
+
+function vWish(m) {
+  m.appendChild(
+    el('h2', '', 'Желаемое')
+  );
+
+  const sw = el('div', 'seg');
+
+  [
+    ['order', 'Заказать'],
+    ['try', 'Попробовать']
+  ].forEach(([id, title]) => {
+    const b = el(
+      'button',
+      wsub === id ? 'on' : '',
+      title
+    );
+
+    b.onclick = () => {
+      wsub = id;
+      wbrand = '';
+      wq = '';
+
+      draw();
+    };
+
+    sw.appendChild(b);
+  });
+
+  m.appendChild(sw);
+
+  const all = data.filter(
+    t => t.status === wsub
+  );
+
+  function item(t) {
+    return card(t, [
+      wsub === 'order'
+        ? [
+            'На полку',
+
+            () => openForm('toShelf', t),
+
+            true
+          ]
+        : [
+            'Попробовал',
+
+            () => openForm('exp', t),
+
+            true
+          ],
+
+      [
+        'Изменить',
+
+        () => openForm('editBase', t)
+      ],
+
+      [
+        'Убрать',
+
+        () => confirmAction(
+          'Удалить «' + t.name +
+          '» вместе со связанными оценками?',
+
+          () => call('del', {
+            id: t.id
+          })
+        )
+      ]
+    ], false);
+  }
+
+  if (wbrand) {
+    const list = all.filter(
+      t => t.brand === wbrand
+    );
+
+    if (!list.length) {
+      wbrand = '';
+      draw();
+      return;
+    }
+
+    const top = buttons(
+      mk('← Все бренды', () => {
+        wbrand = '';
+        draw();
+      })
+    );
+
+    if (me.venue === 'London') {
+      top.appendChild(
+        mk('О бренде', () =>
+          openGlBrand(wbrand)
+        )
+      );
+    }
+
+    m.append(
+      top,
+
+      el('h3', '', wbrand),
+
+      bigBtn(
+        '+ Добавить',
+
+        () => openForm(
+          'wish',
+          null,
+          wbrand
+        )
+      )
+    );
+
+    list.forEach(t => {
+      m.appendChild(item(t));
+    });
+
+    return;
+  }
+
+  m.appendChild(
+    addBar(
+      '+ Добавить',
+
+      () => openForm('wish'),
+
+      'wish'
+    )
+  );
+
+  const q = input(
+    'Поиск по всем брендам',
+    wq
+  );
+
+  const search = el('div', 'row');
+
+  search.appendChild(q);
+
+  if (!flat.wish) {
+    search.appendChild(brandMode());
+  }
+
+  const box = el('div');
+
+  function render() {
+    box.replaceChildren();
+
+    const query =
+      wq.trim().toLowerCase();
+
+    if (!all.length) {
+      empty(box);
+      return;
+    }
+
+    if (!flat.wish && !query) {
+      box.appendChild(
+        brandGrid(all, name => {
+          wbrand = name;
+          draw();
+        })
+      );
+
+      return;
+    }
+
+    const list = all
+      .filter(t =>
+        [t.brand, t.line, t.name]
+          .join(' ')
+          .toLowerCase()
+          .includes(query)
+      )
+      .sort((a, b) =>
+        (b.ts || 0) - (a.ts || 0)
+      );
+
+    if (!list.length) {
+      empty(box, 'Ничего не найдено');
+    }
+
+    list.forEach(t => {
+      box.appendChild(item(t));
+    });
+  }
+
+  q.oninput = () => {
+    wq = q.value;
+    render();
+  };
+
+  m.append(search, box);
+
+  render();
+}
+
+
+// ==========================================
+// ЭКСПЕРИМЕНТЫ
+// ==========================================
+
+function vExp(m) {
+  const items = data.filter(t => t.exp);
+
+  m.append(
+    el(
+      'h2',
+      '',
+      'Эксперименты · ' + items.length
+    ),
+
+    bigBtn(
+      '+ Новый эксперимент',
+
+      () => openForm('exp')
+    )
+  );
+
+  if (!items.length) {
+    empty(m);
+  }
+
+  items.forEach(t => {
+    const c = card(t, [
+      [
+        'Изменить',
+
+        () => openForm('editFull', t)
+      ]
+    ]);
+
+    c.appendChild(
+      el(
+        'div',
+        'sub',
+        'Сейчас: ' + LBL[t.status]
+      )
+    );
+
+    m.appendChild(c);
+  });
+}
+
+
+// ==========================================
+// АРХИВ
+// ==========================================
 
 function vArch(m) {
-  const items = data.filter(t => t.status === 'archive');
-  if (!items.length) m.appendChild(el('div', 'empty', 'Архив пуст'));
-  items.forEach(t => m.appendChild(card(t, { info: 1, fold: 1,
-    note: (t.from === 'shelf' ? 'С полки' : 'Из экспериментов') + (t.n ? ' · оценка ' + t.score.toFixed(1) : ''),
-    btns: [
-      ['Изменить', () => openForm('editFull', t)],
-      ['Вернуть', () => choose('Куда вернуть «' + t.name + '»?', [
-        ['На полку', () => t.dir ? call('restore', { id: t.id, to: 'shelf' }) : openForm('toShelf', t)],
-        ['В «Заказать»', () => call('restore', { id: t.id, to: 'order' })],
-        ['В «Попробовать»', () => call('restore', { id: t.id, to: 'try' })],
-        ['Отмена']]), 1]
-    ] })));
+  const items = data.filter(
+    t => t.status === 'archive'
+  );
+
+  m.appendChild(
+    el(
+      'h2',
+      '',
+      'Архив · ' + items.length
+    )
+  );
+
+  if (!items.length) {
+    empty(m, 'Архив пуст');
+  }
+
+  items.forEach(t => {
+    const c = card(t, [
+      [
+        'Изменить',
+
+        () => openForm('editFull', t)
+      ],
+
+      [
+        'Вернуть',
+
+        () => choose(
+          'Куда вернуть «' + t.name + '»?',
+
+          [
+            [
+              'На полку',
+
+              () => t.dir
+                ? call('restore', {
+                    id: t.id,
+                    to: 'shelf'
+                  })
+                : openForm('toShelf', t)
+            ],
+
+            [
+              'В «Заказать»',
+
+              () => call('restore', {
+                id: t.id,
+                to: 'order'
+              })
+            ],
+
+            [
+              'В «Попробовать»',
+
+              () => call('restore', {
+                id: t.id,
+                to: 'try'
+              })
+            ],
+
+            ['Отмена']
+          ]
+        ),
+
+        true
+      ]
+    ]);
+
+    c.appendChild(
+      el(
+        'div',
+        'sub',
+        t.from === 'shelf'
+          ? 'С полки'
+          : 'Из экспериментов'
+      )
+    );
+
+    m.appendChild(c);
+  });
 }
 
-/* ---------- Глоссарий ---------- */
-let GL = null, glb = '', glq = '', glp = null;
-const LAT = { 'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'N', 'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T', 'Х': 'X' };
-const GL_SUM = 'Краткая информация бренда';
-function nk(s) { return String(s || '').toUpperCase().replace(/[^A-ZА-ЯЁ0-9]/g, '').replace(/[АВЕКМНОРСТХ]/g, c => LAT[c]); }
-function glFind(name) { const k = nk(name); return (GL || []).find(b => b.keys.some(x => nk(x) === k)) || null; }
-function glHas(b, t) { return b.keys.some(x => nk(x) === nk(t.brand)); }
-function glLoad(cb) {
-  if (GL) return cb();
-  if (!glp) glp = fetch('glossary.json?v=1').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(j => { GL = j.brands; }).catch(e => { glp = null; throw e; });
-  glp.then(cb).catch(e => note('Не удалось загрузить глоссарий: ' + e.message));
+
+// ==========================================
+// ФОРМЫ ДОБАВЛЕНИЯ И РЕДАКТИРОВАНИЯ
+// ==========================================
+
+function rangeField(parent, title, value = 5) {
+  const row = el('div', 'rng');
+
+  const slider = el('input');
+
+  slider.type = 'range';
+  slider.min = 1;
+  slider.max = 10;
+  slider.step = 1;
+  slider.value = value || 5;
+
+  const number = el(
+    'b',
+    '',
+    slider.value
+  );
+
+  slider.oninput = () => {
+    number.textContent = slider.value;
+  };
+
+  row.append(slider, number);
+
+  addField(parent, title, row);
+
+  return slider;
 }
+
+function segments(parent, title, options, initial = '') {
+  const group = el('div', 'seg');
+
+  let selected = initial;
+
+  options.forEach(value => {
+    const b = el(
+      'button',
+      value === selected ? 'on' : '',
+      value
+    );
+
+    b.type = 'button';
+
+    b.onclick = () => {
+      selected = value;
+
+      Array.from(group.children)
+        .forEach(x => {
+          x.classList.toggle(
+            'on',
+            x === b
+          );
+        });
+    };
+
+    group.appendChild(b);
+  });
+
+  addField(parent, title, group);
+
+  return () => selected;
+}
+
+function openForm(mode, item = null, pre = '') {
+  const titles = {
+    shelf: 'Добавить на полку',
+    wish: 'Добавить в желаемое',
+    exp: 'Эксперимент',
+    rate: 'Оценить',
+    toShelf: 'На полку',
+    editFull: 'Редактировать',
+    editBase: 'Редактировать'
+  };
+
+  const s = modal(
+    titles[mode] +
+    (item ? ' · ' + item.name : '')
+  );
+
+  const base =
+    mode === 'shelf' ||
+    mode === 'wish' ||
+    mode === 'editFull' ||
+    mode === 'editBase' ||
+    (mode === 'exp' && !item);
+
+  const hasDir = [
+    'shelf',
+    'exp',
+    'toShelf',
+    'editFull'
+  ].includes(mode);
+
+  const hasFlavor = [
+    'exp',
+    'editFull'
+  ].includes(mode);
+
+  const hasScore = [
+    'rate',
+    'exp'
+  ].includes(mode);
+
+  let brand, line, name, dir, flavor;
+  let score, comment;
+  let getTier, getTake;
+
+  if (base) {
+    const brands = brandList();
+
+    if (
+      item?.brand &&
+      !brands.includes(item.brand)
+    ) {
+      brands.push(item.brand);
+    }
+
+    brand = select(
+      brands,
+      'Выберите бренд',
+      item?.brand || pre
+    );
+
+    line = el('select');
+
+    name = input(
+      'Название',
+      item?.name || ''
+    );
+
+    name.maxLength = 80;
+
+    function updateLines(initial = '') {
+      const lines = [
+        ...(CAT[brand.value] || [])
+      ];
+
+      if (
+        initial &&
+        !lines.includes(initial)
+      ) {
+        lines.push(initial);
+      }
+
+      line.replaceChildren();
+
+      line.appendChild(
+        new Option(
+          lines.length
+            ? 'Выберите линейку'
+            : 'У бренда нет линеек',
+          ''
+        )
+      );
+
+      lines.forEach(value => {
+        line.appendChild(
+          new Option(value, value)
+        );
+      });
+
+      line.disabled = !lines.length;
+      line.value = initial;
+    }
+
+    brand.onchange = () => updateLines();
+
+    updateLines(item?.line || '');
+
+    addField(s, 'Бренд', brand);
+    addField(s, 'Линейка', line);
+    addField(s, 'Название', name);
+  }
+
+  if (hasDir) {
+    dir = select(
+      DIRS,
+      'Выберите направление',
+      item?.dir || ''
+    );
+
+    addField(s, 'Направление', dir);
+  }
+
+  if (hasFlavor) {
+    flavor = input(
+      'Описание вкуса',
+      item?.flavor || ''
+    );
+
+    flavor.maxLength = 500;
+
+    addField(s, 'Вкус', flavor);
+  }
+
+  if (hasScore) {
+    score = rangeField(
+      s,
+      'Оценка',
+      item?.my || 5
+    );
+
+    if (mode === 'rate') {
+      getTier = segments(
+        s,
+        'Тир',
+        TIERS,
+        item?.mytier || ''
+      );
+    }
+
+    if (mode === 'exp') {
+      getTake = segments(
+        s,
+        'Брать',
+        ['Да', 'Нет']
+      );
+    }
+
+    comment = el('textarea');
+
+    comment.placeholder = 'Ваш комментарий';
+    comment.value = item?.myc || '';
+    comment.maxLength = 2000;
+
+    addField(s, 'Комментарий', comment);
+  }
+
+  function save() {
+    const d = {
+      id: item?.id || '',
+
+      brand:
+        brand?.value ||
+        item?.brand ||
+        '',
+
+      line:
+        line
+          ? line.value
+          : item?.line || '',
+
+      name:
+        name
+          ? name.value.trim()
+          : item?.name || '',
+
+      dir:
+        dir
+          ? dir.value
+          : item?.dir || '',
+
+      flavor:
+        flavor
+          ? flavor.value.trim()
+          : item?.flavor || '',
+
+      score: score?.value || '',
+
+      tier: getTier ? getTier() : '',
+
+      take: getTake ? getTake() : '',
+
+      comment: comment?.value.trim() || ''
+    };
+
+    if (base && (!d.brand || !d.name)) {
+      return note(
+        'Выберите бренд и введите название'
+      );
+    }
+
+    if (
+      base &&
+      CAT[d.brand]?.length &&
+      !d.line
+    ) {
+      return note('Выберите линейку');
+    }
+
+    if (hasDir && !d.dir) {
+      return note('Выберите направление');
+    }
+
+    if (mode === 'rate' && !d.tier) {
+      return note('Выберите тир');
+    }
+
+    if (mode === 'exp' && !d.take) {
+      return note('Выберите Да или Нет');
+    }
+
+    if (mode === 'shelf') {
+      d.status = 'shelf';
+    }
+
+    if (mode === 'wish') {
+      d.status = wsub;
+    }
+
+    const ops = {
+      shelf: 'add',
+      wish: 'add',
+      exp: 'experiment',
+      rate: 'rate',
+      toShelf: 'toShelf',
+      editFull: 'editFull',
+      editBase: 'editFull'
+    };
+
+    call(ops[mode], d);
+  }
+
+  s.appendChild(
+    buttons(
+      mk('Отмена', closeModal),
+      mk('Сохранить', save, true)
+    )
+  );
+}
+
+
+// ==========================================
+// МИКСЫ
+// ==========================================
+
+function vMix(m) {
+  m.append(
+    el(
+      'h2',
+      '',
+      'Миксы · ' + mixes.length
+    ),
+
+    bigBtn(
+      '+ Создать микс',
+      () => mixForm()
+    )
+  );
+
+  if (!mixes.length) {
+    empty(m, 'Миксов пока нет');
+  }
+
+  mixes.forEach(x => {
+    const c = el('div', 'card');
+
+    c.append(
+      el('div', 'ttl', x.name),
+
+      el(
+        'div',
+        'sub',
+        'Автор: ' + x.author
+      ),
+
+      el(
+        'div',
+        'st',
+        x.n
+          ? 'Рейтинг ' +
+            x.score.toFixed(1) +
+            '/10 · Голосов: ' +
+            x.n
+          : 'Пока без оценок'
+      )
+    );
+
+    c.appendChild(
+      buttons(
+        mk(
+          'Открыть',
+          () => mixView(x)
+        ),
+
+        mk(
+          'Изменить',
+          () => mixForm(x)
+        )
+      )
+    );
+
+    m.appendChild(c);
+  });
+}
+
+function mixView(x) {
+  const s = modal(x.name);
+
+  s.appendChild(
+    el(
+      'div',
+      'sub',
+      'Автор: ' + x.author
+    )
+  );
+
+  x.parts.forEach(p => {
+    const c = el('div', 'card');
+
+    c.append(
+      el(
+        'div',
+        'ttl',
+        p.p + '% · ' + p.n
+      ),
+
+      el(
+        'div',
+        'sub',
+
+        [
+          p.brand,
+          p.line,
+          p.on ? '' : 'Нет на полке'
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      )
+    );
+
+    s.appendChild(c);
+  });
+
+  s.appendChild(
+    el(
+      'div',
+      'st',
+
+      x.n
+        ? 'Рейтинг ' +
+          x.score.toFixed(1) +
+          '/10 · Голосов: ' + x.n
+        : 'Пока без оценок'
+    )
+  );
+
+  if (x.com?.length) {
+    const d = el('details');
+
+    d.appendChild(
+      el('summary', '', 'Комментарии')
+    );
+
+    x.com.forEach(text => {
+      d.appendChild(
+        el('p', 'cm', text)
+      );
+    });
+
+    s.appendChild(d);
+  }
+
+  const score = rangeField(
+    s,
+    'Моя оценка',
+    x.my || 5
+  );
+
+  const comment = el('textarea');
+
+  comment.value = x.myc || '';
+  comment.placeholder = 'Комментарий';
+  comment.maxLength = 2000;
+
+  addField(s, 'Комментарий', comment);
+
+  s.appendChild(
+    buttons(
+      mk('Закрыть', closeModal),
+
+      mk(
+        'Сохранить оценку',
+
+        () => call('mixRate', {
+          id: x.id,
+          score: score.value,
+          comment: comment.value.trim()
+        }),
+
+        true
+      )
+    )
+  );
+
+  s.appendChild(
+    buttons(
+      mk(
+        'Изменить микс',
+        () => mixForm(x)
+      ),
+
+      mk(
+        'Удалить',
+
+        () => confirmAction(
+          'Удалить микс «' + x.name +
+          '» вместе со всеми оценками?',
+
+          () => call('mixDel', {
+            id: x.id
+          })
+        )
+      )
+    )
+  );
+}
+
+function mixForm(x = null) {
+  const shelf = data
+    .filter(t => t.status === 'shelf')
+    .sort((a, b) =>
+      (a.brand + a.name).localeCompare(
+        b.brand + b.name
+      )
+    );
+
+  if (!x && shelf.length < 2) {
+    return note(
+      'Для микса необходимо минимум две позиции на полке'
+    );
+  }
+
+  const s = modal(
+    x ? 'Изменить микс' : 'Новый микс'
+  );
+
+  const rows = el('div');
+
+  const total = el('div', 'st');
+
+  function update() {
+    let sum = 0;
+
+    rows.querySelectorAll('input')
+      .forEach(i => {
+        sum += Number(i.value) || 0;
+      });
+
+    total.textContent =
+      'Сумма: ' + sum +
+      '% · Осталось: ' +
+      (100 - sum) + '%';
+
+    total.style.color =
+      sum === 100
+        ? '#38a85c'
+        : 'var(--ac)';
+  }
+
+  function addRow(id = '', percent = '') {
+    const row = el('div', 'row');
+
+    const sel = el('select');
+
+    sel.style.flex = '1';
+
+    sel.appendChild(
+      new Option('Выберите позицию', '')
+    );
+
+    shelf.forEach(t => {
+      const title =
+        [
+          t.brand,
+          t.line
+        ].filter(Boolean).join(' ') +
+        ' — ' +
+        t.name;
+
+      sel.appendChild(
+        new Option(title, t.id)
+      );
+    });
+
+    if (
+      id &&
+      !shelf.some(t => t.id === id)
+    ) {
+      const old = x?.parts.find(
+        p => p.t === id
+      );
+
+      sel.appendChild(
+        new Option(
+          (old?.n || '?') +
+          ' (нет на полке)',
+          id
+        )
+      );
+    }
+
+    sel.value = id;
+
+    const amount = input('%');
+
+    amount.type = 'number';
+    amount.min = 1;
+    amount.max = 100;
+    amount.step = 1;
+    amount.value = percent;
+    amount.style.width = '68px';
+
+    amount.oninput = update;
+
+    const remove = mk('✕', () => {
+      row.remove();
+      update();
+    });
+
+    row.append(sel, amount, remove);
+
+    rows.appendChild(row);
+
+    update();
+  }
+
+  if (x) {
+    x.parts.forEach(p => {
+      addRow(p.t, p.p);
+    });
+
+  } else {
+    addRow();
+    addRow();
+  }
+
+  function equalParts() {
+    const inputs =
+      rows.querySelectorAll('input');
+
+    const count = inputs.length;
+
+    if (!count) return;
+
+    inputs.forEach((i, k) => {
+      i.value =
+        Math.floor(100 / count) +
+        (k < 100 % count ? 1 : 0);
+    });
+
+    update();
+  }
+
+  function save() {
+    const parts = Array.from(
+      rows.children
+    ).map(row => ({
+      t: row.querySelector('select').value,
+
+      p: Number(
+        row.querySelector('input').value
+      )
+    }));
+
+    if (parts.length < 2) {
+      return note(
+        'Необходимо минимум два компонента'
+      );
+    }
+
+    if (parts.some(p => !p.t)) {
+      return note(
+        'Выберите все компоненты'
+      );
+    }
+
+    const ids = parts.map(p => p.t);
+
+    if (new Set(ids).size !== ids.length) {
+      return note(
+        'Одна позиция выбрана дважды'
+      );
+    }
+
+    if (
+      parts.some(p =>
+        !Number.isInteger(p.p) ||
+        p.p <= 0 ||
+        p.p > 100
+      )
+    ) {
+      return note(
+        'Проверьте значения процентов'
+      );
+    }
+
+    const sum = parts.reduce(
+      (a, p) => a + p.p,
+      0
+    );
+
+    if (sum !== 100) {
+      return note(
+        'Сумма должна составлять 100%'
+      );
+    }
+
+    call('mixSave', {
+      id: x?.id || '',
+      parts: parts
+    });
+  }
+
+  s.append(
+    rows,
+
+    total,
+
+    buttons(
+      mk('+ Вкус', () => addRow()),
+      mk('Поровну', equalParts)
+    ),
+
+    buttons(
+      mk('Отмена', closeModal),
+      mk('Сохранить', save, true)
+    )
+  );
+}
+
+
+// ==========================================
+// ГЛОССАРИЙ — ТОЛЬКО LONDON
+// ==========================================
+
+const LAT = {
+  'А': 'A',
+  'В': 'B',
+  'Е': 'E',
+  'К': 'K',
+  'М': 'M',
+  'Н': 'N',
+  'О': 'O',
+  'Р': 'P',
+  'С': 'C',
+  'Т': 'T',
+  'Х': 'X'
+};
+
+const GL_SUM =
+  'Краткая информация бренда';
+
+function nk(s) {
+  return String(s || '')
+    .toUpperCase()
+    .replace(/[^A-ZА-ЯЁ0-9]/g, '')
+    .replace(
+      /[АВЕКМНОРСТХ]/g,
+      c => LAT[c]
+    );
+}
+
+function glHas(b, t) {
+  return b.keys.some(
+    k => nk(k) === nk(t.brand)
+  );
+}
+
+async function loadGlossary() {
+  if (me.venue !== 'London') return;
+
+  if (GL) return;
+
+  const r = await fetch(
+    'glossary.json?v=1'
+  );
+
+  if (!r.ok) {
+    throw Error(
+      'Не удалось загрузить глоссарий'
+    );
+  }
+
+  const json = await r.json();
+
+  GL = json.brands;
+}
+
+function openGlossary() {
+  if (me.venue !== 'London') return;
+
+  run(async () => {
+    await loadGlossary();
+
+    glb = '';
+    glq = '';
+    tab = 'gl';
+
+    draw();
+  });
+}
+
 function openGlBrand(name) {
-  glLoad(() => {
-    const b = glFind(name);
-    if (!b) { note('Бренда «' + name + '» пока нет в глоссарии'); return; }
-    glb = b.name; glq = ''; tab = 'gl'; draw();
+  if (me.venue !== 'London') return;
+
+  run(async () => {
+    await loadGlossary();
+
+    const brand = GL.find(b =>
+      b.keys.some(k =>
+        nk(k) === nk(name)
+      )
+    );
+
+    if (!brand) {
+      return note(
+        'Бренда пока нет в глоссарии'
+      );
+    }
+
+    glb = brand.name;
+    glq = '';
+    tab = 'gl';
+
+    draw();
+
+    window.scrollTo(0, 0);
   });
 }
-function rich(p, s) {
-  String(s).split('**').forEach((t, i) => { if (t) p.appendChild(i % 2 ? el('b', '', t) : document.createTextNode(t)); });
-  return p;
+
+function rich(parent, text) {
+  String(text)
+    .split('**')
+    .forEach((part, i) => {
+      if (!part) return;
+
+      parent.appendChild(
+        i % 2
+          ? el('b', '', part)
+          : document.createTextNode(part)
+      );
+    });
+
+  return parent;
 }
-function glBlock(b) {
-  if (b.t === 'p') return rich(el('p', 'gp'), b.x);
-  if (b.t === 'ul') { const u = el('ul', 'gu'); b.x.forEach(i => u.appendChild(rich(el('li'), i))); return u; }
-  const w = el('div', 'gw'), t = el('table', 'gt');
-  b.x.forEach(r => { const tr = el('tr'); r.forEach(c => tr.appendChild(rich(el('td'), c))); t.appendChild(tr); });
-  w.appendChild(t);
-  return w;
-}
-function glLines(b) {
-  if (b._l) return b._l;
-  const out = [];
-  const add = (sec, blocks) => blocks.forEach(k => {
-    if (k.t === 'p') out.push({ sec: sec, text: k.x });
-    else if (k.t === 'ul') k.x.forEach(i => out.push({ sec: sec, text: i }));
-    else k.x.forEach(r => out.push({ sec: sec, text: r.join(' — ') }));
+
+function glBlock(block) {
+  if (block.t === 'p') {
+    return rich(
+      el('p', 'gp'),
+      block.x
+    );
+  }
+
+  if (block.t === 'ul') {
+    const ul = el('ul', 'gu');
+
+    block.x.forEach(value => {
+      ul.appendChild(
+        rich(el('li'), value)
+      );
+    });
+
+    return ul;
+  }
+
+  const wrap = el('div', 'gw');
+
+  const table = el('table', 'gt');
+
+  block.x.forEach(row => {
+    const tr = el('tr');
+
+    row.forEach(value => {
+      tr.appendChild(
+        rich(
+          el('td'),
+          value
+        )
+      );
+    });
+
+    table.appendChild(tr);
   });
-  add('', b.intro);
-  b.sec.forEach(s => add(s.title, s.b));
-  return (b._l = out);
+
+  wrap.appendChild(table);
+
+  return wrap;
 }
-function snip(t, q) {
-  t = t.replace(/\*\*/g, '').replace(/\s+/g, ' ');
-  const i = Math.max(0, t.toLowerCase().indexOf(q)), a = Math.max(0, i - 60);
-  return (a ? '…' : '') + t.slice(a, a + 160) + (a + 160 < t.length ? '…' : '');
+
+function glLines(brand) {
+  const lines = [];
+
+  function add(section, blocks) {
+    blocks.forEach(block => {
+      if (block.t === 'p') {
+        lines.push({
+          section,
+          text: block.x
+        });
+
+      } else if (block.t === 'ul') {
+        block.x.forEach(value => {
+          lines.push({
+            section,
+            text: value
+          });
+        });
+
+      } else {
+        block.x.forEach(row => {
+          lines.push({
+            section,
+            text: row.join(' — ')
+          });
+        });
+      }
+    });
+  }
+
+  add('', brand.intro);
+
+  brand.sec.forEach(section => {
+    add(section.title, section.b);
+  });
+
+  return lines;
 }
 
 function vGl(m) {
-  if (!GL) { m.appendChild(el('div', 'empty', 'Загружаю глоссарий...')); glLoad(draw); return; }
-  const b = glb && GL.find(x => x.name === glb);
-  if (b) {
-    const top = el('div', 'btns');
-    top.appendChild(mk('← Все бренды', () => { glb = ''; draw(); }));
-    m.append(top, el('h3', '', b.name));
-    const mine = data.filter(t => t.status === 'shelf' && glHas(b, t));
-    if (mine.length) {
-      const bar = el('div', 'btns');
-      bar.appendChild(mk('На моей полке: ' + mine.length + ' поз. →', () => { sbrand = mine[0].brand; tab = 'shelf'; draw(); }));
-      m.appendChild(bar);
-    }
-    b.intro.forEach(x => m.appendChild(glBlock(x)));
-    b.sec.slice().sort((x, y) => (y.title === GL_SUM) - (x.title === GL_SUM)).forEach(s => {
-      const d = el('details', 'card gd');
-      if (s.title === GL_SUM) d.open = true;
-      d.appendChild(el('summary', '', s.title));
-      s.b.forEach(x => d.appendChild(glBlock(x)));
-      m.appendChild(d);
-    });
+  if (me.venue !== 'London') {
+    tab = 'shelf';
+    draw();
     return;
   }
-  const q = el('input'), box = el('div');
-  q.placeholder = 'Поиск по глоссарию (бренд, сырьё, вкус...)'; q.value = glq;
-  const lst = () => {
-    box.textContent = '';
-    const s = glq.trim().toLowerCase();
-    if (!s) {
-      const g = el('div', 'grid');
-      GL.slice().sort((x, y) => x.name.localeCompare(y.name)).forEach(x => {
-        const c = el('div', 'bc'), n = data.filter(t => t.status === 'shelf' && glHas(x, t)).length;
-        const cn = Object.keys(CAT).find(k => nk(k) === nk(x.name)) || x.name;
-        c.onclick = () => { glb = x.name; draw(); };
-        c.append(logo(cn), el('div', 'n', x.name));
-        if (n) c.appendChild(el('div', 'c', 'на полке: ' + n));
-        g.appendChild(c);
+
+  m.appendChild(
+    el('h2', '', 'Глоссарий')
+  );
+
+  if (!GL) {
+    empty(m, 'Загрузка…');
+    return;
+  }
+
+  const brand = GL.find(
+    x => x.name === glb
+  );
+
+  if (brand) {
+    m.append(
+      buttons(
+        mk('← Все бренды', () => {
+          glb = '';
+          draw();
+        })
+      ),
+
+      el('h3', '', brand.name)
+    );
+
+    const mine = data.filter(t =>
+      t.status === 'shelf' &&
+      glHas(brand, t)
+    );
+
+    if (mine.length) {
+      m.appendChild(
+        bigBtn(
+          'На полке: ' +
+          mine.length +
+          ' поз. →',
+
+          () => {
+            sbrand = mine[0].brand;
+            tab = 'shelf';
+            draw();
+          }
+        )
+      );
+    }
+
+    brand.intro.forEach(block => {
+      m.appendChild(glBlock(block));
+    });
+
+    brand.sec
+      .slice()
+      .sort((a, b) =>
+        Number(b.title === GL_SUM) -
+        Number(a.title === GL_SUM)
+      )
+      .forEach(section => {
+        const d = el('details', 'card');
+
+        d.open = section.title === GL_SUM;
+
+        d.appendChild(
+          el('summary', '', section.title)
+        );
+
+        section.b.forEach(block => {
+          d.appendChild(glBlock(block));
+        });
+
+        m.appendChild(d);
       });
-      box.appendChild(g);
+
+    return;
+  }
+
+  const q = input(
+    'Поиск по глоссарию',
+    glq
+  );
+
+  const box = el('div');
+
+  function render() {
+    box.replaceChildren();
+
+    const query =
+      glq.trim().toLowerCase();
+
+    if (!query) {
+      const grid = el(
+        'div',
+        namesOnly ? 'grid names' : 'grid'
+      );
+
+      GL.slice()
+        .sort((a, b) =>
+          a.name.localeCompare(b.name)
+        )
+        .forEach(x => {
+          const c = el('div', 'bc');
+
+          const count = data.filter(t =>
+            t.status === 'shelf' &&
+            glHas(x, t)
+          ).length;
+
+          const brandName =
+            brandList().find(k =>
+              nk(k) === nk(x.name)
+            ) || x.name;
+
+          if (!namesOnly) {
+            c.appendChild(logo(brandName));
+          }
+
+          c.appendChild(
+            el('div', 'n', x.name)
+          );
+
+          if (count) {
+            c.appendChild(
+              el(
+                'div',
+                'c',
+                'На полке: ' + count
+              )
+            );
+          }
+
+          c.onclick = () => {
+            glb = x.name;
+            draw();
+            window.scrollTo(0, 0);
+          };
+
+          grid.appendChild(c);
+        });
+
+      box.appendChild(grid);
+
       return;
     }
+
     let found = 0;
+
     GL.forEach(x => {
-      const hits = glLines(x).filter(l => l.text.toLowerCase().includes(s));
-      if (!hits.length && !x.keys.some(k => k.toLowerCase().includes(s))) return;
+      const hits = glLines(x).filter(line =>
+        String(line.text)
+          .toLowerCase()
+          .includes(query)
+      );
+
+      const matchingName =
+        x.keys.some(k =>
+          k.toLowerCase().includes(query)
+        );
+
+      if (!hits.length && !matchingName) {
+        return;
+      }
+
       found++;
+
       const c = el('div', 'card');
-      c.onclick = () => { glb = x.name; draw(); };
-      c.appendChild(el('div', 'ttl', x.name));
-      hits.slice(0, 3).forEach(h => c.appendChild(el('div', 'sub', (h.sec ? h.sec + ': ' : '') + snip(h.text, s))));
-      if (hits.length > 3) c.appendChild(el('div', 'sub', 'ещё совпадений: ' + (hits.length - 3)));
+
+      c.appendChild(
+        el('div', 'ttl', x.name)
+      );
+
+      hits.slice(0, 3).forEach(hit => {
+        const text = String(hit.text)
+          .replace(/\*\*/g, '');
+
+        const i = text
+          .toLowerCase()
+          .indexOf(query);
+
+        const from = Math.max(0, i - 45);
+
+        c.appendChild(
+          el(
+            'div',
+            'sub',
+
+            (hit.section
+              ? hit.section + ' · '
+              : '') +
+
+            (from ? '…' : '') +
+
+            text.slice(from, from + 150) +
+
+            (text.length > from + 150
+              ? '…'
+              : '')
+          )
+        );
+      });
+
+      if (hits.length > 3) {
+        c.appendChild(
+          el(
+            'div',
+            'sub',
+            'Ещё совпадений: ' +
+            (hits.length - 3)
+          )
+        );
+      }
+
+      c.onclick = () => {
+        glb = x.name;
+        draw();
+        window.scrollTo(0, 0);
+      };
+
       box.appendChild(c);
     });
-    if (!found) box.appendChild(el('div', 'empty', 'Ничего не найдено'));
-  };
-  q.oninput = () => { glq = q.value; lst(); };
-  m.append(q, box);
-  lst();
-}
-/* ---------- конец глоссария ---------- */
 
-function openForm(mode, item, pre) {
-  const M = MODES[mode];
-  cur = { mode: mode, id: item && item.id, g: M.g.filter(g => M.keep || !(item && g === 'base')) };
-  ['base', 'dir', 'flavor', 'str', 'score', 'tier', 'take', 'comment'].forEach(g => $('g_' + g).style.display = cur.g.indexOf(g) >= 0 ? '' : 'none');
-  $('ft').textContent = M.t + (item ? ': ' + item.name : '');
-  ['title', 'comment'].forEach(i => $(i).value = '');
-  $('dir').value = (item && item.dir) || ''; $('flavor').value = (item && item.flavor) || '';
-  ['str', 'score'].forEach(i => { $(i).value = 5; sv($(i)); });
-  tier = ''; take = ''; clearSeg('tierSeg'); clearSeg('takeSeg');
-  if(mode==='rate'&&item.my){
- $('score').value=item.my;sv($('score'));$('comment').value=item.myc;
- if(item.mytier){tier=item.mytier;Array.from($('tierSeg').children).forEach(b=>b.classList.toggle('on',b.textContent===tier))}
- }
- if (M.keep && item) {
-    if (!CAT[item.brand]) $('brand').appendChild(Object.assign(el('option', '', item.brand), { value: item.brand }));
-    $('brand').value = item.brand; onBrand();
-    if (item.line && !Array.prototype.some.call($('line').options, o => o.value === item.line)) {
-      $('line').appendChild(Object.assign(el('option', '', item.line), { value: item.line }));
-      $('line').disabled = false;
+    if (!found) {
+      empty(box, 'Ничего не найдено');
     }
-    $('line').value = item.line || '';
-    $('title').value = item.name;
   }
-  if (pre) { $('brand').value = pre; onBrand(); }
-  $('msg').textContent = ''; $('save').disabled = false;
-  $('ov').style.display = 'flex';
-}
-function closeForm() { $('ov').style.display = 'none'; }
 
-function submit() {
-  const has = g => cur.g.indexOf(g) >= 0, v = i => $(i).value.trim();
-  const d = { id: cur.id, brand: v('brand'), line: v('line'), name: v('title'), dir: v('dir'),
-    flavor: v('flavor'), str: has('str') ? v('str') : '', score: v('score'), tier: tier, take: take, comment: v('comment') };
-  let err = '';
-  if (has('base') && (!d.brand || !d.name)) err = 'Выбери бренд и впиши название';
-  else if (has('base') && (CAT[d.brand] || []).length && !d.line) err = 'Выбери линейку';
-  else if (has('dir') && !d.dir) err = 'Выбери направление';
-  else if (has('tier') && !tier) err = 'Выбери тир';
-  else if (has('take') && !take) err = 'Выбери: брать или нет';
-  if (err) { $('msg').textContent = err; return; }
-  if (cur.mode === 'shelf') d.status = 'shelf';
-  if (cur.mode === 'wish') d.status = wsub;
-  $('save').disabled = true; $('msg').textContent = 'Сохраняю...';
-  call({ shelf: 'add', exp: 'experiment', wish: 'add', toShelf: 'toShelf', rate: 'rate',
-    editFull: 'editFull', editBase: 'editFull' }[cur.mode], d, closeForm);
+  q.oninput = () => {
+    glq = q.value;
+    render();
+  };
+
+  const search = el('div', 'row');
+
+  search.append(q, brandMode());
+
+  m.append(search, box);
+
+  render();
 }
 
-buildCat([]);
-fill($('brand'), brandList(), 'Выбери бренд');
-fill($('line'), [], 'Сначала выбери бренд');
-fill($('dir'), DIRS, 'Выбери направление');
-seg('tierSeg', TIERS, v => tier = v);
-seg('takeSeg', TAKE, v => take = v);
+
+// ==========================================
+// ПАНЕЛЬ ГЛАВНОГО АДМИНИСТРАТОРА
+// ==========================================
+
+const actionNames = {
+  login: 'Вход',
+  logout: 'Выход',
+  add: 'Добавление',
+  editFull: 'Редактирование',
+  experiment: 'Эксперимент',
+  rate: 'Оценка',
+  remove: 'Снятие с полки',
+  restore: 'Восстановление',
+  del: 'Удаление',
+  catAdd: 'Добавление в каталог',
+  catDel: 'Удаление из каталога',
+  catBrand: 'Удаление бренда',
+  mixSave: 'Сохранение микса',
+  mixDel: 'Удаление микса',
+  mixRate: 'Оценка микса',
+  backup: 'Резервное копирование',
+  revoke: 'Завершение сессии',
+  password: 'Смена пароля'
+};
+
+function dashboard() {
+  run(showPanel);
+}
+
+async function showPanel() {
+  const r = await rpc('panel');
+
+  screen('panel');
+
+  const p = $('panel');
+
+  p.replaceChildren();
+
+  p.append(
+    el('div', 'emblem'),
+
+    el('h1', '', 'Управление'),
+
+    el(
+      'div',
+      'sub',
+      'Главный администратор'
+    ),
+
+    el('h3', '', 'Выберите заведение')
+  );
+
+  // Переключение заведений
+
+  const grid = el('div', 'grid');
+
+  venues.forEach(v => {
+    grid.appendChild(
+      mk(v, () =>
+        run(() => enter(v))
+      )
+    );
+  });
+
+  p.appendChild(grid);
+
+  p.appendChild(
+    bigBtn(
+      'Обновить данные',
+      dashboard
+    )
+  );
+
+  function group(title) {
+    const d = el('details', 'card');
+
+    d.appendChild(
+      el('summary', '', title)
+    );
+
+    p.appendChild(d);
+
+    return d;
+  }
+
+  function task(op, d, text) {
+    confirmAction(text, () =>
+      run(async () => {
+        await rpc(op, d);
+
+        await showPanel();
+
+        note('Операция выполнена', true);
+      })
+    );
+  }
+
+  // ========================================
+  // СТАТИСТИКА
+  // ========================================
+
+  const stats = group('Статистика сети');
+
+  stats.open = true;
+
+  const max = Math.max(
+    1,
+    ...r.stats.map(x => x.shelf)
+  );
+
+  const totalShelf = r.stats.reduce(
+    (sum, x) => sum + x.shelf,
+    0
+  );
+
+  const totalMixes = r.stats.reduce(
+    (sum, x) => sum + x.mixes,
+    0
+  );
+
+  stats.append(
+    el(
+      'div',
+      'st',
+      'Всего на полках: ' + totalShelf
+    ),
+
+    el(
+      'div',
+      'st',
+      'Всего миксов: ' + totalMixes
+    )
+  );
+
+  r.stats.forEach(x => {
+    const bar = el('div', 'bar');
+
+    bar.style.width =
+      100 * x.shelf / max + '%';
+
+    stats.append(
+      el(
+        'h3',
+        '',
+        x.venue + ' · ' + x.shelf
+      ),
+
+      bar,
+
+      el(
+        'div',
+        'st',
+        'На полке: ' + x.shelf
+      ),
+
+      el(
+        'div',
+        'st',
+        'Желаемое: ' + x.wish
+      ),
+
+      el(
+        'div',
+        'st',
+        'Миксов: ' + x.mixes
+      ),
+
+      el(
+        'div',
+        'st',
+        'Экспериментов: ' + x.exp
+      ),
+
+      el(
+        'div',
+        'st',
+        'В архиве: ' + x.archive
+      ),
+
+      el(
+        'div',
+        'sub',
+        'Оценок: ' + x.votes +
+        ' · Комментариев: ' + x.comments
+      ),
+
+      el(
+        'div',
+        'sub',
+        'Средняя оценка карточек: ' + x.avg
+      )
+    );
+  });
+
+  // ========================================
+  // ЖУРНАЛ ДЕЙСТВИЙ
+  // ========================================
+
+  const logs = group(
+    'Журнал действий и активность'
+  );
+
+  const venueFilter = select(
+    [...venues, 'Сеть'],
+    'Все заведения'
+  );
+
+  const actionFilter = select(
+    Object.values(actionNames),
+    'Все действия'
+  );
+
+  const search = input(
+    'Имя, Telegram ID или запись'
+  );
+
+  const from = input('');
+  const to = input('');
+
+  from.type = 'date';
+  to.type = 'date';
+
+  const results = el('div');
+
+  logs.append(
+    venueFilter,
+    actionFilter,
+    search
+  );
+
+  addField(logs, 'С даты', from);
+  addField(logs, 'По дату', to);
+
+  logs.appendChild(results);
+
+  function renderLogs() {
+    const matches = r.logs.filter(x => {
+      if (
+        venueFilter.value &&
+        venueFilter.value !== x.venue
+      ) {
+        return false;
+      }
+
+      if (
+        actionFilter.value &&
+        actionFilter.value !==
+          actionNames[x.action]
+      ) {
+        return false;
+      }
+
+      const date = new Date(x.date);
+
+      if (
+        from.value &&
+        date < new Date(
+          from.value + 'T00:00:00'
+        )
+      ) {
+        return false;
+      }
+
+      if (
+        to.value &&
+        date > new Date(
+          to.value + 'T23:59:59.999'
+        )
+      ) {
+        return false;
+      }
+
+      return JSON.stringify(x)
+        .toLowerCase()
+        .includes(
+          search.value.toLowerCase().trim()
+        );
+    });
+
+    results.replaceChildren();
+
+    results.appendChild(
+      el(
+        'h3',
+        '',
+        'Событий: ' + matches.length
+      )
+    );
+
+    const counts = new Map();
+
+    matches.forEach(x => {
+      const key =
+        x.name + ' · ' + x.uid;
+
+      counts.set(
+        key,
+        (counts.get(key) || 0) + 1
+      );
+    });
+
+    results.appendChild(
+      el(
+        'div',
+        'sub',
+        'Активных пользователей: ' +
+        counts.size
+      )
+    );
+
+    counts.forEach((count, name) => {
+      results.appendChild(
+        el(
+          'div',
+          'sub',
+          name + ' — ' + count
+        )
+      );
+    });
+
+    const added = matches.filter(x =>
+      x.action === 'add' ||
+      (
+        x.action === 'mixSave' &&
+        !x.before
+      )
+    ).length;
+
+    const deleted = matches.filter(x =>
+      ['del', 'mixDel'].includes(x.action)
+    ).length;
+
+    results.appendChild(
+      el(
+        'p',
+        'st',
+        'Добавлено: ' + added +
+        ' · Удалено: ' + deleted
+      )
+    );
+
+    venues.forEach(v => {
+      const list = matches.filter(
+        x => x.venue === v
+      );
+
+      if (list.length) {
+        results.appendChild(
+          el(
+            'div',
+            'sub',
+
+            v +
+            ' · Последняя активность: ' +
+            dateText(list[0].date)
+          )
+        );
+      }
+    });
+
+    let offset = 0;
+
+    function more() {
+      matches
+        .slice(offset, offset + 30)
+        .forEach(x => {
+          const d = el('details', 'card');
+
+          d.appendChild(
+            el(
+              'summary',
+              '',
+
+              dateText(x.date) +
+              ' · ' + x.venue +
+              ' · ' +
+              (actionNames[x.action] ||
+                x.action)
+            )
+          );
+
+          d.append(
+            el(
+              'p',
+              'sub',
+              'Пользователь: ' + x.name
+            ),
+
+            el(
+              'p',
+              'sub',
+              'Telegram ID: ' + x.uid
+            ),
+
+            el(
+              'p',
+              'sub',
+              'Запись: ' + x.target
+            ),
+
+            el(
+              'pre',
+              '',
+
+              'До:\n' +
+              (x.before || '—') +
+
+              '\n\nПосле:\n' +
+              (x.after || '—')
+            )
+          );
+
+          results.appendChild(d);
+        });
+
+      offset += 30;
+
+      if (matches.length > offset) {
+        const b = bigBtn(
+          'Показать ещё',
+
+          () => {
+            b.remove();
+            more();
+          }
+        );
+
+        results.appendChild(b);
+      }
+    }
+
+    more();
+  }
+
+  [
+    venueFilter,
+    actionFilter,
+    search,
+    from,
+    to
+  ].forEach(x => {
+    x.oninput = renderLogs;
+  });
+
+  renderLogs();
+
+  // ========================================
+  // УПРАВЛЕНИЕ ДОСТУПОМ
+  // ========================================
+
+  const access = group(
+    'Пароли и активные сессии'
+  );
+
+  venues.forEach(venue => {
+    const sessions = r.sessions.filter(
+      x => x.venue === venue
+    );
+
+    const last = r.logs.find(x =>
+      x.venue === venue &&
+      x.action === 'login'
+    );
+
+    const pw = input(
+      'Новый пароль от 10 символов'
+    );
+
+    pw.type = 'password';
+    pw.autocomplete = 'new-password';
+    pw.maxLength = 128;
+
+    access.append(
+      el('h3', '', venue),
+
+      el(
+        'div',
+        'sub',
+
+        'Последний вход: ' +
+        (
+          last
+            ? dateText(last.date)
+            : '—'
+        )
+      ),
+
+      el(
+        'div',
+        'sub',
+
+        'Активных сессий: ' +
+        sessions.length
+      ),
+
+      pw,
+
+      buttons(
+        mk('Сменить пароль', () => {
+          if (pw.value.length < 10) {
+            return note(
+              'Минимум 10 символов'
+            );
+          }
+
+          task(
+            'password',
+
+            {
+              venue,
+              pass: pw.value
+            },
+
+            'Изменить пароль ' +
+            venue +
+            ' и завершить все сессии?'
+          );
+        }),
+
+        mk('Завершить все', () => {
+          task(
+            'revoke',
+
+            {
+              venue,
+              sid: 'all'
+            },
+
+            'Завершить все сессии ' +
+            venue + '?'
+          );
+        })
+      )
+    );
+
+    sessions.forEach(x => {
+      const c = el('div', 'card');
+
+      c.append(
+        el('div', 'ttl', x.name),
+
+        el(
+          'div',
+          'sub',
+          'Telegram ID: ' + x.uid
+        ),
+
+        el(
+          'div',
+          'sub',
+          'Вход: ' + dateText(x.issued)
+        ),
+
+        el(
+          'div',
+          'sub',
+          'До: ' + dateText(x.expires)
+        ),
+
+        buttons(
+          mk('Завершить сессию', () => {
+            task(
+              'revoke',
+
+              {
+                venue,
+                sid: x.sid
+              },
+
+              'Завершить сессию ' +
+              x.name + '?'
+            );
+          })
+        )
+      );
+
+      access.appendChild(c);
+    });
+  });
+
+  // ========================================
+  // ОБЩИЙ КАТАЛОГ
+  // ========================================
+
+  const cat = group('Общий каталог');
+
+  cat.append(
+    el(
+      'p',
+      'sub',
+
+      'Изменения каталога применяются ' +
+      'ко всем четырём заведениям.'
+    ),
+
+    bigBtn(
+      'Управление брендами',
+
+      () => run(async () => {
+        await enter('London');
+        catForm();
+      })
+    )
+  );
+
+  // ========================================
+  // РЕЗЕРВНОЕ КОПИРОВАНИЕ
+  // ========================================
+
+  const backups = group(
+    'Резервные копии'
+  );
+
+  backups.append(
+    el(
+      'p',
+      'sub',
+      'Ежедневное копирование. ' +
+      'Хранятся последние 14 копий.'
+    ),
+
+    bigBtn(
+      'Создать резервную копию',
+
+      () => task(
+        'backup',
+        {},
+        'Создать резервную копию всей базы?'
+      )
+    )
+  );
+
+  if (!r.copies.length) {
+    empty(
+      backups,
+      'Регулярных копий пока нет'
+    );
+  }
+
+  r.copies.forEach(x => {
+    const link = el(
+      'a',
+      '',
+      dateText(x.stamp)
+    );
+
+    link.href =
+      'https://docs.google.com/spreadsheets/d/' +
+      encodeURIComponent(x.id) +
+      '/edit';
+
+    link.target = '_blank';
+
+    link.rel = 'noopener noreferrer';
+
+    const c = el('div', 'card');
+
+    c.appendChild(link);
+
+    backups.appendChild(c);
+  });
+}
+
+
+// ==========================================
+// ЗАПУСК TELEGRAM MINI APP
+// ==========================================
+
 if (tg) {
-  tg.ready(); tg.expand();
-  try { tg.disableVerticalSwipes(); } catch (e) {}
-  try { if (tg.requestFullscreen && (tg.platform === 'ios' || tg.platform === 'android')) tg.requestFullscreen(); } catch (e) {}
-  try { tg.setHeaderColor('#16161a'); tg.setBackgroundColor('#16161a'); } catch (e) {}
+  tg.ready();
+
+  tg.expand();
+
+  try {
+    tg.disableVerticalSwipes();
+  } catch (e) {}
+
+  try {
+    if (
+      tg.requestFullscreen &&
+      (
+        tg.platform === 'ios' ||
+        tg.platform === 'android'
+      )
+    ) {
+      tg.requestFullscreen();
+    }
+  } catch (e) {}
+
+  try {
+    tg.setHeaderColor('#191715');
+    tg.setBackgroundColor('#191715');
+  } catch (e) {}
 }
+
 start();
+
 </script>
+
 </body>
 </html>
