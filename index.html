@@ -426,6 +426,11 @@ html.asia-loading body {
   place-content: center;
 }
 
+[data-v="Asia"] #splash .emblem,
+[data-v="Asia"] .top .emblem {
+  filter: url(#asiaWhite);
+}
+
 #splash .emblem {
   animation: pulse 1.2s ease-in-out infinite;
 }
@@ -1059,6 +1064,13 @@ nav svg {
 0 0 0 0 1
 0 0 0 0 1
 1.25 0 0 0 -0.125"/>
+</filter>
+<!-- В красном фоне почти нет зелёного, в белом знаке его максимум. -->
+<filter id="asiaWhite" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="0 0 0 0 1
+    0 0 0 0 1
+    0 0 0 0 1
+    0 1.12 0 0 -0.08"/>
 </filter></defs></svg>
 
 <!-- АВТОРИЗАЦИЯ -->
