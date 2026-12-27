@@ -830,6 +830,57 @@ nav svg {
 }
 .pass-eye:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 #pass[type="password"] + .pass-eye .slash { display: none; }
+
+/* Новогоднее оформление */
+:root {
+  --bulb-warm: #ffd89a;
+  --bulb-light: #fff2d6;
+  --snow-dot: rgba(255, 250, 237, .42);
+}
+:root[data-v="Georgia"] { --bulb-light: #ffaca5; }
+:root[data-v="Asia"] { --bulb-light: #fff8eb; }
+:root[data-v="Bali"] {
+  --bulb-warm: #b58b45;
+  --bulb-light: #638666;
+  --snow-dot: rgba(75, 110, 82, .3);
+}
+
+.top { position: relative; }
+.top::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: calc(var(--topSpace) - 10px);
+  inset-inline: 0;
+  height: 15px;
+  opacity: .88;
+  background:
+    radial-gradient(ellipse 2px 3px at 16px 9px, var(--bulb-warm) 72%, transparent),
+    radial-gradient(ellipse 2px 3px at 42px 12px, var(--bulb-light) 72%, transparent),
+    radial-gradient(ellipse 2px 3px at 67px 9px, var(--bulb-warm) 72%, transparent),
+    radial-gradient(ellipse 48px 13px at 42px -4px, transparent 91%, #998562 95%, transparent);
+  background-size: 84px 15px;
+  background-repeat: repeat-x;
+}
+
+#splash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 21px 30px, var(--snow-dot) 1.4px, transparent 2px),
+    radial-gradient(circle at 63px 74px, var(--snow-dot) 1px, transparent 1.6px);
+  background-size: 113px 131px, 157px 163px;
+  animation: shelf-snow 14s linear infinite;
+}
+@keyframes shelf-snow {
+  to { background-position: 0 131px, 0 163px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #splash::before { animation: none; }
+}
+
 </style>
 </head>
 
