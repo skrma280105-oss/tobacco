@@ -2834,6 +2834,110 @@ function segments(parent, title, options, initial = '') {
   return () => selected;
 }
 
+
+let labelEnginePromise;
+
+function loadLabelEngine() {
+  if (!labelEnginePromise) {
+    labelEnginePromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      script.onload = () => resolve(window.Tesseract);
+      script.onerror = () => { script.remove(); reject(new Error('OCR load failed')); };
+      document.head.appendChild(script);
+    })
+      .catch(error => {
+        labelEnginePromise = null;
+        throw error;
+      });
+  }
+  return labelEnginePromise;
+}
+
+function readLabelDraft(text, catalog, items, directions) {
+  const clean = value => String(value || '').normalize('NFKC').toLowerCase()
+    .replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const words = ' ' + clean(text) + ' ';
+  const found = value => !!clean(value) && words.includes(' ' + clean(value) + ' ');
+  const only = values => values.length === 1 ? values[0] : '';
+  const brand = only(Object.keys(catalog).filter(found));
+  let line = only((catalog[brand] || []).filter(found));
+  const matches = brand ? items.filter(item => item.brand === brand &&
+    (!line || item.line === line) && found(item.name)) : [];
+  const known = matches.length === 1 ? matches[0] : null;
+  if (known && !line) line = known.line || '';
+  const ignored = [brand, line].map(clean).filter(Boolean);
+  const candidates = lines.filter(value => {
+    const key = clean(value);
+    return key.length >= 3 && value.length <= 80 && /\p{L}/u.test(value) &&
+      !ignored.includes(key) && !/\d{4}|никотин|табак|курение|изготов|ароматиз|предупреж|warning|tobacco|nicotine|масса|годен/i.test(value);
+  });
+  return {brand, line, name: known?.name || only(candidates),
+    dir: known?.dir || only(directions.filter(found)), candidates};
+}
+
+function addLabelReader(sheet, brand, line, name, dir) {
+  const file = el('input');
+  file.type = 'file';
+  file.accept = 'image/*';
+  file.hidden = true;
+  const pick = mk('Добавить по фото', () => file.click());
+  const status = el('div', 'sub');
+  status.setAttribute('role', 'status');
+  const suggestions = el('div');
+  sheet.insertBefore(el('div'), sheet.children[1]).append(pick, file, status, suggestions);
+
+  file.onchange = async () => {
+    const photo = file.files[0];
+    file.value = '';
+    if (!photo) return;
+    pick.disabled = true;
+    suggestions.replaceChildren();
+    status.textContent = 'Читаем этикетку… При первом запуске загружаются словари.';
+    const original = [brand, line, name, dir].map(field => field.value);
+    const url = URL.createObjectURL(photo);
+    let worker;
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const scale = Math.min(1, 2000 / Math.max(image.width, image.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+      const engine = await loadLabelEngine();
+      worker = await engine.createWorker('rus+eng', 1);
+      const result = await worker.recognize(canvas);
+      if (!pick.isConnected || $('modal').hidden) return;
+      const draft = readLabelDraft(result.data.text, CAT, data, DIRS);
+      if (!original[0] && !brand.value && draft.brand) {
+        brand.value = draft.brand;
+        brand.onchange();
+      }
+      if (!line.value && brand.value === draft.brand && draft.line) line.value = draft.line;
+      if (!name.value && draft.name) name.value = draft.name;
+      if (!dir.value && draft.dir) dir.value = draft.dir;
+      status.textContent = result.data.text.trim()
+        ? 'Проверьте поля и нажмите «Сохранить».'
+        : 'Текст не читается. Снимите этикетку крупнее или заполните поля вручную.';
+      if (!name.value && draft.candidates.length) {
+        suggestions.append(el('div', 'sub', 'Выберите название с этикетки'));
+        for (const candidate of draft.candidates.slice(0, 12)) {
+          suggestions.append(mk(candidate, () => { name.value = candidate; }));
+        }
+      }
+    } catch (error) {
+      status.textContent = 'Не удалось прочитать фото. Попробуйте JPEG с чёткой этикеткой или заполните поля вручную.';
+    } finally {
+      URL.revokeObjectURL(url);
+      pick.disabled = false;
+      if (worker) await worker.terminate();
+    }
+  };
+}
+
 function openForm(mode, item = null, pre = '') {
   const titles = {
     shelf: 'Добавить на полку',
@@ -2954,6 +3058,8 @@ function openForm(mode, item = null, pre = '') {
 
     addField(s, 'Направление', dir);
   }
+
+  if (mode === 'shelf') addLabelReader(s, brand, line, name, dir);
 
   if (hasFlavor) {
     flavor = input(
