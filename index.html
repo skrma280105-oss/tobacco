@@ -3245,6 +3245,19 @@ function labelSelection(image, preview, report, apply) {
   };
 }
 
+function catalogLabel(fields, catalog, directions) {
+  const normalize = value => String(value || '').toLowerCase().replace(/[^\p{L}\d]/gu, '');
+  const match = (list, value) => list.find(item => normalize(value) && normalize(item) === normalize(value)) || '';
+  const brand = match(Object.keys(catalog), fields.brand);
+  return {
+    brand,
+    line: match(catalog[brand] || [], fields.line),
+    name: typeof fields.name === 'string' ? fields.name.trim() : '',
+    dir: match(directions, fields.dir),
+    candidates: []
+  };
+}
+
 function addLabelReader(sheet, brand, line, name, dir) {
   const file = el('input');
   file.type = 'file';
@@ -3255,7 +3268,9 @@ function addLabelReader(sheet, brand, line, name, dir) {
   status.setAttribute('role', 'status');
   const suggestions = el('div');
   const preview = el('div');
-  sheet.insertBefore(el('div'), sheet.children[1]).append(pick, file, status, suggestions, preview);
+  sheet.insertBefore(el('div'), sheet.children[1]).append(
+    pick, file, el('div', 'sub', 'Фото этикетки отправляется в Cloudflare AI.'), status, suggestions, preview
+  );
 
   file.onchange = async () => {
     const photo = file.files[0];
@@ -3264,7 +3279,7 @@ function addLabelReader(sheet, brand, line, name, dir) {
     pick.disabled = true;
     preview.replaceChildren();
     suggestions.replaceChildren();
-    status.textContent = 'Читаем этикетку… При первом запуске загружаются словари.';
+    status.textContent = 'Cloudflare AI читает этикетку…';
     const original = [brand, line, name, dir].map(field => field.value);
     const url = URL.createObjectURL(photo);
     let worker;
@@ -3277,24 +3292,39 @@ function addLabelReader(sheet, brand, line, name, dir) {
       canvas.width = Math.max(1, Math.round(image.width * scale));
       canvas.height = Math.max(1, Math.round(image.height * scale));
       canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-      const engine = await loadLabelEngine();
-      worker = await engine.createWorker('rus+eng', 1);
-      await worker.setParameters({ tessedit_pageseg_mode: '11' });
-      const result = await worker.recognize(canvas);
+      let draft;
+      try {
+        let jpeg = canvas.toDataURL('image/jpeg', 0.86);
+        if (jpeg.length >= 2400000) jpeg = canvas.toDataURL('image/jpeg', 0.62);
+        if (jpeg.startsWith('data:image/jpeg;base64,') && jpeg.length < 2400000) {
+          const fields = await rpc('scanLabel', {photo: jpeg.split(',')[1]});
+          draft = catalogLabel(fields, CAT, DIRS);
+        }
+      } catch {
+        // При недоступности сервиса используем локальное распознавание.
+      }
       if (!pick.isConnected || $('modal').hidden) return;
-      const scans = [result.data];
-      let draft = labelDraftFromScans(scans, CAT, data, DIRS);
-      if (!draft.brand || !draft.name) {
-        status.textContent = 'Усиливаем контраст и читаем этикетку повторно…';
-        try {
-          enhanceLabel(canvas);
-          await worker.setParameters({ tessedit_pageseg_mode: '6' });
-          const retry = await worker.recognize(canvas);
-          if (!pick.isConnected || $('modal').hidden) return;
-          scans.push(retry.data);
-          draft = labelDraftFromScans(scans, CAT, data, DIRS);
-        } catch (error) {
-          if (!draft.brand && !draft.name && !draft.dir) throw error;
+      if (!draft?.name && !draft?.brand) {
+        status.textContent = 'Пробуем прочитать этикетку на устройстве…';
+        const engine = await loadLabelEngine();
+        worker = await engine.createWorker('rus+eng', 1);
+        await worker.setParameters({ tessedit_pageseg_mode: '11' });
+        const result = await worker.recognize(canvas);
+        if (!pick.isConnected || $('modal').hidden) return;
+        const scans = [result.data];
+        draft = labelDraftFromScans(scans, CAT, data, DIRS);
+        if (!draft.brand || !draft.name) {
+          status.textContent = 'Усиливаем контраст и читаем этикетку повторно…';
+          try {
+            enhanceLabel(canvas);
+            await worker.setParameters({ tessedit_pageseg_mode: '6' });
+            const retry = await worker.recognize(canvas);
+            if (!pick.isConnected || $('modal').hidden) return;
+            scans.push(retry.data);
+            draft = labelDraftFromScans(scans, CAT, data, DIRS);
+          } catch (error) {
+            if (!draft.brand && !draft.name && !draft.dir) throw error;
+          }
         }
       }
       if (!original[0] && !brand.value && draft.brand) {
