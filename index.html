@@ -3124,6 +3124,7 @@ function readLabelDraft(text, catalog, items, directions) {
   const ignored = [brand, line].map(clean).filter(Boolean);
   const candidates = [...new Set(lines)].filter(value => {
     const key = clean(value);
+    if (/^(удалить|восстановить|изменить|готово|закрыть|live|сегодня|вчера|отмена|моментом|наслаждайся( моментом)?)$/.test(key)) return false;
     return key.length >= 3 && value.length <= 80 && /\p{L}/u.test(value) &&
       !ignored.includes(key) && !directions.some(dir => clean(dir) === key) && !/\d{4}|никотин|табак|курение|изготов|ароматиз|предупреж|warning|tobacco|nicotine|масса|годен/i.test(value);
   });
@@ -3157,6 +3158,93 @@ function enhanceLabel(canvas) {
   ctx.putImageData(frame, 0, 0);
 }
 
+function labelSelection(image, preview, report, apply) {
+  const hint = el('div', 'sub', 'Обведите пальцем строку с названием на фото.');
+  const frame = el('div');
+  frame.style.cssText = 'position:relative;width:100%;margin:8px auto';
+  image.style.cssText = 'display:block;width:100%;touch-action:none;user-select:none;-webkit-touch-callout:none';
+  frame.style.maxWidth = (window.innerHeight * .52 * image.naturalWidth / image.naturalHeight) + 'px';
+  image.draggable = false;
+  const box = el('div');
+  box.style.cssText = 'position:absolute;pointer-events:none;outline:2px solid #00cfff;background:#00cfff22';
+  frame.append(image, box);
+  preview.replaceChildren(hint, frame);
+  let start;
+  function point(event) {
+    const rect = image.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)),
+      y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
+    };
+  }
+  image.onpointerdown = event => {
+    if (!event.isPrimary) return;
+    image.setPointerCapture(event.pointerId);
+    start = point(event);
+  };
+  image.onpointercancel = () => { start = null; };
+  function selection(event) {
+    const end = point(event);
+    const x = Math.min(start.x, end.x);
+    const y = Math.min(start.y, end.y);
+    const w = Math.abs(start.x - end.x);
+    const h = Math.abs(start.y - end.y);
+    Object.assign(box.style, {left: x*100+'%', top: y*100+'%', width: w*100+'%', height: h*100+'%'});
+    return [x*image.naturalWidth, y*image.naturalHeight, w*image.naturalWidth, h*image.naturalHeight];
+  }
+  image.onpointermove = event => {
+    if (start && event.isPrimary) selection(event);
+  };
+  image.onpointerup = async event => {
+    if (!start || !event.isPrimary || frame.inert) return;
+    const [x,y,w,h] = selection(event);
+    start = null;
+    if (w < 20 || h < 6) return;
+    frame.inert = true;
+    hint.textContent = 'Читаем выделенную строку…';
+    let worker;
+    try {
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(5, 1600 / Math.max(w,h));
+      canvas.width = Math.ceil(w*scale);
+      canvas.height = Math.ceil(h*scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, x, y, w, h, 0, 0, canvas.width, canvas.height);
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const rgb = pixels.data;
+      let low = 255, high = 0;
+      for (let i = 0; i < rgb.length; i += 4) {
+        rgb[i] = .299 * rgb[i] + .587 * rgb[i+1] + .114 * rgb[i+2];
+        low = Math.min(low, rgb[i]);
+        high = Math.max(high, rgb[i]);
+      }
+      for (let i = 0; i < rgb.length; i += 4) {
+        rgb[i] = rgb[i+1] = rgb[i+2] = (rgb[i] - low) * 255 / Math.max(1, high - low);
+      }
+      ctx.putImageData(pixels, 0, 0);
+      const engine = await loadLabelEngine();
+      worker = await engine.createWorker('eng+rus', 1);
+      await worker.setParameters({tessedit_pageseg_mode: '7'});
+      const {data} = await worker.recognize(canvas);
+      if (!frame.isConnected) return;
+      const text = data.text.trim().replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, '');
+      const draft = readLabelDraft(text, CAT, [], DIRS);
+      if (draft.name && data.confidence >= 45) {
+        apply(draft.name);
+        preview.replaceChildren();
+        report.textContent = 'Проверьте название и заполните остальные поля.';
+      } else {
+        hint.textContent = 'Выделите только одну строку с названием ещё раз.';
+      }
+    } catch {
+      hint.textContent = 'Не удалось прочитать строку. Попробуйте ещё раз.';
+    } finally {
+      frame.inert = false;
+      if (worker) await worker.terminate();
+    }
+  };
+}
+
 function addLabelReader(sheet, brand, line, name, dir) {
   const file = el('input');
   file.type = 'file';
@@ -3166,13 +3254,15 @@ function addLabelReader(sheet, brand, line, name, dir) {
   const status = el('div', 'sub');
   status.setAttribute('role', 'status');
   const suggestions = el('div');
-  sheet.insertBefore(el('div'), sheet.children[1]).append(pick, file, status, suggestions);
+  const preview = el('div');
+  sheet.insertBefore(el('div'), sheet.children[1]).append(pick, file, status, suggestions, preview);
 
   file.onchange = async () => {
     const photo = file.files[0];
     file.value = '';
     if (!photo) return;
     pick.disabled = true;
+    preview.replaceChildren();
     suggestions.replaceChildren();
     status.textContent = 'Читаем этикетку… При первом запуске загружаются словари.';
     const original = [brand, line, name, dir].map(field => field.value);
@@ -3214,6 +3304,13 @@ function addLabelReader(sheet, brand, line, name, dir) {
       if (!line.value && brand.value === draft.brand && draft.line) line.value = draft.line;
       if (!name.value && draft.name) name.value = draft.name;
       if (!dir.value && draft.dir) dir.value = draft.dir;
+      const refine = mk('Выделить название на фото', () => {
+        labelSelection(image, preview, status, value => {
+          name.value = value;
+          suggestions.replaceChildren();
+        });
+      });
+      preview.replaceChildren(refine);
       const fields = [brand, line, name, dir];
       const changed = fields.some((field, i) => field.value && field.value !== original[i]);
       status.textContent = changed
