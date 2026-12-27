@@ -993,6 +993,26 @@ nav svg {
     radial-gradient(circle at 35% 30%, transparent 30%, #0005), currentColor;
   box-shadow: 0 -7px 0 -5px currentColor;
 }
+.ornament.small {
+  left: 42px;
+  height: 10px;
+  color: var(--bulb-light);
+  animation-delay: -1s;
+}
+.ornament.small.right {
+  left: auto;
+  right: 42px;
+  height: 8px;
+  color: var(--bulb-warm);
+  animation-delay: -3s;
+}
+.ornament.small::after {
+  width: 10px;
+  height: 10px;
+  left: -4.5px;
+  bottom: -9px;
+  box-shadow: 0 -5px 0 -3px currentColor;
+}
 @keyframes ornament-swing {
   from { transform: rotate(-6deg); }
   to { transform: rotate(6deg); }
@@ -1141,6 +1161,8 @@ nav svg {
     <span class="garland-center" aria-hidden="true"></span>
     <span class="ornament" aria-hidden="true"></span>
     <span class="ornament right" aria-hidden="true"></span>
+    <span class="ornament small" aria-hidden="true"></span>
+    <span class="ornament small right" aria-hidden="true"></span>
 
     <b id="place"></b>
 
