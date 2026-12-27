@@ -3098,7 +3098,8 @@ function loadLabelEngine() {
 }
 
 function trustedLabelText(data) {
-  return (data.lines || [])
+  const rows = data.lines?.length ? data.lines : data.text.split(/\r?\n/).map(text => ({text, confidence: data.confidence}));
+  return rows
     .filter(row => row.confidence >= 70)
     .map(row => row.text.trim())
     .filter(value => /^[\p{L}\d][\p{L}\d '’&.,+-]*$/u.test(value) &&
@@ -3128,6 +3129,32 @@ function readLabelDraft(text, catalog, items, directions) {
   });
   return {brand, line, name: known?.name || only(candidates),
     dir: known?.dir || only(directions.filter(found)), candidates};
+}
+
+function labelDraftFromScans(scans, catalog, items, directions) {
+  const text = scans.map(trustedLabelText).join('\n');
+  // Менее уверенные слова используем только для точного поиска по каталогу.
+  const tokens = scans.flatMap(scan => (scan.words || [])
+    .filter(word => word.confidence >= 50)
+    .map(word => word.text)).join(' ');
+  const hint = readLabelDraft(tokens, catalog, items, directions);
+  const draft = readLabelDraft(text, catalog, items, directions);
+  if (!draft.brand && hint.brand) {
+    return readLabelDraft(hint.brand + '\n' + text, catalog, items, directions);
+  }
+  return draft;
+}
+
+function enhanceLabel(canvas) {
+  const ctx = canvas.getContext('2d');
+  const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const pixels = frame.data;
+  for (let i = 0; i < pixels.length; i += 4) {
+    const gray = pixels[i] * .299 + pixels[i + 1] * .587 + pixels[i + 2] * .114;
+    const contrast = (gray - 128) * 1.65 + 128;
+    pixels[i] = pixels[i + 1] = pixels[i + 2] = contrast;
+  }
+  ctx.putImageData(frame, 0, 0);
 }
 
 function addLabelReader(sheet, brand, line, name, dir) {
@@ -3165,7 +3192,21 @@ function addLabelReader(sheet, brand, line, name, dir) {
       await worker.setParameters({ tessedit_pageseg_mode: '11' });
       const result = await worker.recognize(canvas);
       if (!pick.isConnected || $('modal').hidden) return;
-      const draft = readLabelDraft(trustedLabelText(result.data), CAT, data, DIRS);
+      const scans = [result.data];
+      let draft = labelDraftFromScans(scans, CAT, data, DIRS);
+      if (!draft.brand || !draft.name) {
+        status.textContent = 'Усиливаем контраст и читаем этикетку повторно…';
+        try {
+          enhanceLabel(canvas);
+          await worker.setParameters({ tessedit_pageseg_mode: '6' });
+          const retry = await worker.recognize(canvas);
+          if (!pick.isConnected || $('modal').hidden) return;
+          scans.push(retry.data);
+          draft = labelDraftFromScans(scans, CAT, data, DIRS);
+        } catch (error) {
+          if (!draft.brand && !draft.name && !draft.dir) throw error;
+        }
+      }
       if (!original[0] && !brand.value && draft.brand) {
         brand.value = draft.brand;
         brand.onchange();
