@@ -2938,6 +2938,40 @@ function addLabelReader(sheet, brand, line, name, dir) {
   };
 }
 
+function offerExistingShelfCard(d) {
+  const normalize = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const matches = data.filter(item =>
+    ['brand', 'line', 'name'].every(key => normalize(item[key]) === normalize(d[key]))
+  );
+  if (matches.some(item => item.status === 'shelf')) {
+    note('«' + d.name + '» уже на полке');
+    return true;
+  }
+
+  const places = {
+    archive: 'в архиве',
+    order: 'в списке «Заказать»',
+    try: 'в списке «Попробовать»'
+  };
+  const existing = matches.filter(item => places[item.status]);
+  if (!existing.length) return false;
+
+  const locations = [...new Set(existing.map(item => places[item.status]))].join(' и ');
+  const options = existing.map(item => [
+    existing.length === 1 ? 'Добавить на полку' : 'Перенести карточку (' + places[item.status] + ')',
+    () => {
+      if (item.status === 'archive') {
+        call('restore', { id: item.id, to: 'shelf', dir: d.dir });
+      } else {
+        call('toShelf', { id: item.id, dir: d.dir });
+      }
+    }
+  ]);
+  options.push(['Отмена']);
+  choose('«' + d.name + '» уже есть ' + locations + '. Добавить на полку?', options);
+  return true;
+}
+
 function openForm(mode, item = null, pre = '') {
   const titles = {
     shelf: 'Добавить на полку',
@@ -3170,6 +3204,7 @@ function openForm(mode, item = null, pre = '') {
     }
 
     if (mode === 'shelf') {
+      if (offerExistingShelfCard(d)) return;
       d.status = 'shelf';
     }
 
