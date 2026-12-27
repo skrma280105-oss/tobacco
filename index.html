@@ -938,6 +938,97 @@ nav svg {
   .snowfall, .top::after, .garland-center { animation: none; }
 }
 
+
+/* Зимнее оформление внутри заведения */
+.venue-snow {
+  position: fixed;
+  inset: 0 0 80px;
+  max-width: 520px;
+  margin: auto;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  opacity: .76;
+  --snow-dot: var(--tx);
+  --fade: linear-gradient(90deg, #0009, #0002 22%, #0001 50%, #0002 78%, #0009);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+.venue-snow .snowfall {
+  background-size: 219px 149px;
+  animation-duration: 7s;
+}
+.venue-snow .near {
+  background-size: 277px 149px;
+  animation-duration: 4.5s;
+}
+.ornament {
+  position: absolute;
+  top: var(--topSpace);
+  left: 29%;
+  height: 30px;
+  width: 1px;
+  background: var(--bulb-warm);
+  color: var(--bulb-warm);
+  pointer-events: none;
+  transform-origin: top;
+  animation: ornament-swing 3.6s ease-in-out infinite alternate;
+}
+.ornament.right {
+  left: 71%;
+  height: 22px;
+  color: var(--bulb-light);
+  animation-delay: -2s;
+}
+.ornament::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: -7px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, white 7%, transparent 14%),
+    linear-gradient(145deg, transparent 41%, #fff9 42% 51%, transparent 52%),
+    radial-gradient(circle at 35% 30%, transparent 30%, #0005), currentColor;
+  box-shadow: 0 -7px 0 -5px currentColor;
+}
+@keyframes ornament-swing {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+#main .empty::before {
+  content: "";
+  display: block;
+  width: 122px;
+  height: 64px;
+  margin: 0 auto 12px;
+  background:
+    radial-gradient(circle at 81% 18%, var(--bulb-warm) 5px, transparent 6px),
+    radial-gradient(circle at 24% 26%, var(--ac) 1px, transparent 2px),
+    radial-gradient(circle at 62% 12%, var(--ac) 1px, transparent 2px),
+    radial-gradient(ellipse 62px 13px at 50% 103%, var(--ac) 98%, transparent);
+}
+#main .empty::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  width: 40px;
+  height: 48px;
+  margin-left: -20px;
+  background: var(--ac);
+  clip-path: polygon(50% 0, 80% 40%, 68% 40%, 92% 70%, 76% 70%, 100% 100%, 0 100%, 24% 70%, 8% 70%, 32% 40%, 20% 40%);
+}
+#main .empty { position: relative; }
+@media (max-width: 350px) {
+  .ornament { height: 11px; }
+  .ornament.right { height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ornament { animation: none; }
+  .venue-snow { display: none; }
+}
 </style>
 </head>
 
@@ -1041,9 +1132,15 @@ nav svg {
 <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
 
 <div id="app" hidden>
+  <div class="venue-snow" aria-hidden="true">
+    <span class="snowfall"></span>
+    <span class="snowfall near"></span>
+  </div>
 
   <div class="top">
     <span class="garland-center" aria-hidden="true"></span>
+    <span class="ornament" aria-hidden="true"></span>
+    <span class="ornament right" aria-hidden="true"></span>
 
     <b id="place"></b>
 
