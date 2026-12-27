@@ -846,39 +846,71 @@ nav svg {
 }
 
 .top { position: relative; }
-.top::before {
+.top::before, .top::after {
   content: "";
   position: absolute;
   pointer-events: none;
   top: calc(var(--topSpace) - 10px);
   inset-inline: 0;
-  height: 15px;
-  opacity: .88;
-  background:
-    radial-gradient(ellipse 2px 3px at 16px 9px, var(--bulb-warm) 72%, transparent),
-    radial-gradient(ellipse 2px 3px at 42px 12px, var(--bulb-light) 72%, transparent),
-    radial-gradient(ellipse 2px 3px at 67px 9px, var(--bulb-warm) 72%, transparent),
-    radial-gradient(ellipse 48px 13px at 42px -4px, transparent 91%, #998562 95%, transparent);
-  background-size: 84px 15px;
+  height: 16px;
+  background-size: 84px 16px;
   background-repeat: repeat-x;
 }
-
-#splash::before {
-  content: "";
+.top::before {
+  background-image:
+    radial-gradient(ellipse 3px 4px at 16px 9px, var(--bulb-warm) 65%, transparent),
+    radial-gradient(ellipse 3px 4px at 42px 12px, var(--bulb-light) 65%, transparent),
+    radial-gradient(ellipse 3px 4px at 67px 9px, var(--bulb-warm) 65%, transparent),
+    radial-gradient(ellipse 48px 13px at 42px -4px, transparent 91%, #998562 95%, transparent);
+}
+.top::after {
+  background-image:
+    radial-gradient(ellipse 7px 6px at 16px 9px, #fff7dd 16%, var(--bulb-warm) 36%, transparent),
+    radial-gradient(ellipse 7px 6px at 67px 9px, #fff7dd 16%, var(--bulb-warm) 36%, transparent);
+  animation: bulb-glow 2.2s ease-in-out infinite alternate;
+}
+.garland-center {
   position: absolute;
-  inset: 0;
+  pointer-events: none;
+  inset-inline: 0;
+  top: calc(var(--topSpace) - 10px);
+  height: 16px;
+  background: radial-gradient(ellipse 7px 6px at 42px 12px, white 16%, var(--bulb-light) 36%, transparent) repeat-x 0 0 / 84px 16px;
+  animation: bulb-glow 1.8s ease-in-out -1s infinite alternate-reverse;
+}
+@keyframes bulb-glow {
+  from { opacity: .04; }
+  to { opacity: 1; }
+}
+#splash { overflow: hidden; }
+#splash .emblem, #splash::after { position: relative; }
+.snowfall {
+  position: absolute;
+  inset: -160px -32px 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 21px 30px, var(--snow-dot) 1.4px, transparent 2px),
-    radial-gradient(circle at 63px 74px, var(--snow-dot) 1px, transparent 1.6px);
-  background-size: 113px 131px, 157px 163px;
-  animation: shelf-snow 14s linear infinite;
+    radial-gradient(circle at 12px 19px, var(--snow-dot) 1px, transparent 2px),
+    radial-gradient(circle at 82px 61px, var(--snow-dot) 1.4px, transparent 2px),
+    radial-gradient(circle at 54px 127px, var(--snow-dot) 1px, transparent 1.8px);
+  background-size: 107px 149px;
+  animation: snow-drift 6s linear infinite;
 }
-@keyframes shelf-snow {
-  to { background-position: 0 131px, 0 163px; }
+.snowfall.near {
+  background-image:
+    radial-gradient(circle at 31px 38px, var(--snow-dot) 2px, transparent 3px),
+    radial-gradient(circle at 119px 103px, var(--snow-dot) 1.6px, transparent 2.5px);
+  background-size: 151px 149px;
+  animation-duration: 3.8s;
+  animation-delay: -2s;
+}
+@keyframes snow-drift {
+  0% { transform: translate(0,0); }
+  33% { transform: translate(12px,49px); }
+  70% { transform: translate(-5px,104px); }
+  100% { transform: translate(0,149px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #splash::before { animation: none; }
+  .snowfall, .top::after, .garland-center { animation: none; }
 }
 
 </style>
@@ -975,6 +1007,8 @@ nav svg {
 <!-- ЭКРАН ЗАГРУЗКИ -->
 
 <div id="splash" hidden>
+  <span class="snowfall" aria-hidden="true"></span>
+  <span class="snowfall near" aria-hidden="true"></span>
   <div class="emblem"></div>
 </div>
 
@@ -983,6 +1017,7 @@ nav svg {
 <div id="app" hidden>
 
   <div class="top">
+    <span class="garland-center" aria-hidden="true"></span>
 
     <b id="place"></b>
 
