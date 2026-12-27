@@ -891,13 +891,26 @@ nav svg {
   background-image:
     radial-gradient(circle at 12px 19px, var(--snow-dot) 1px, transparent 2px),
     radial-gradient(circle at 82px 61px, var(--snow-dot) 1.4px, transparent 2px),
+    radial-gradient(circle at 35px 48px, var(--snow-dot) 1px, transparent 1.8px),
+    radial-gradient(circle at 98px 115px, var(--snow-dot) 1.2px, transparent 2px),
     radial-gradient(circle at 54px 127px, var(--snow-dot) 1px, transparent 1.8px);
   background-size: 107px 149px;
   animation: snow-drift 6s linear infinite;
 }
+.snowfall.middle {
+  background-image:
+    radial-gradient(circle at 19px 72px, var(--snow-dot) 1.4px, transparent 2.2px),
+    radial-gradient(circle at 97px 12px, var(--snow-dot) 1.2px, transparent 2px),
+    radial-gradient(circle at 61px 101px, var(--snow-dot) 1.6px, transparent 2.4px),
+    radial-gradient(circle at 125px 134px, var(--snow-dot) 1px, transparent 2px);
+  background-size: 137px 149px;
+  animation-duration: 4.9s;
+  animation-delay: -3.2s;
+}
 .snowfall.near {
   background-image:
     radial-gradient(circle at 31px 38px, var(--snow-dot) 2px, transparent 3px),
+    radial-gradient(circle at 76px 139px, var(--snow-dot) 1.8px, transparent 2.8px),
     radial-gradient(circle at 119px 103px, var(--snow-dot) 1.6px, transparent 2.5px);
   background-size: 151px 149px;
   animation-duration: 3.8s;
@@ -1008,6 +1021,7 @@ nav svg {
 
 <div id="splash" hidden>
   <span class="snowfall" aria-hidden="true"></span>
+  <span class="snowfall middle" aria-hidden="true"></span>
   <span class="snowfall near" aria-hidden="true"></span>
   <div class="emblem"></div>
 </div>
