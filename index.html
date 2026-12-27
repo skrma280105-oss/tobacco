@@ -3097,6 +3097,16 @@ function loadLabelEngine() {
   return labelEnginePromise;
 }
 
+function trustedLabelText(data) {
+  return (data.lines || [])
+    .filter(row => row.confidence >= 70)
+    .map(row => row.text.trim())
+    .filter(value => /^[\p{L}\d][\p{L}\d '’&.,+-]*$/u.test(value) &&
+      !(/[а-яё]/i.test(value) && /[a-z]/i.test(value)) &&
+      /\p{L}{3}/u.test(value))
+    .join('\n');
+}
+
 function readLabelDraft(text, catalog, items, directions) {
   const clean = value => String(value || '').normalize('NFKC').toLowerCase()
     .replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -3111,10 +3121,10 @@ function readLabelDraft(text, catalog, items, directions) {
   const known = matches.length === 1 ? matches[0] : null;
   if (known && !line) line = known.line || '';
   const ignored = [brand, line].map(clean).filter(Boolean);
-  const candidates = lines.filter(value => {
+  const candidates = [...new Set(lines)].filter(value => {
     const key = clean(value);
     return key.length >= 3 && value.length <= 80 && /\p{L}/u.test(value) &&
-      !ignored.includes(key) && !/\d{4}|никотин|табак|курение|изготов|ароматиз|предупреж|warning|tobacco|nicotine|масса|годен/i.test(value);
+      !ignored.includes(key) && !directions.some(dir => clean(dir) === key) && !/\d{4}|никотин|табак|курение|изготов|ароматиз|предупреж|warning|tobacco|nicotine|масса|годен/i.test(value);
   });
   return {brand, line, name: known?.name || only(candidates),
     dir: known?.dir || only(directions.filter(found)), candidates};
@@ -3152,9 +3162,10 @@ function addLabelReader(sheet, brand, line, name, dir) {
       canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
       const engine = await loadLabelEngine();
       worker = await engine.createWorker('rus+eng', 1);
+      await worker.setParameters({ tessedit_pageseg_mode: '11' });
       const result = await worker.recognize(canvas);
       if (!pick.isConnected || $('modal').hidden) return;
-      const draft = readLabelDraft(result.data.text, CAT, data, DIRS);
+      const draft = readLabelDraft(trustedLabelText(result.data), CAT, data, DIRS);
       if (!original[0] && !brand.value && draft.brand) {
         brand.value = draft.brand;
         brand.onchange();
@@ -3162,13 +3173,21 @@ function addLabelReader(sheet, brand, line, name, dir) {
       if (!line.value && brand.value === draft.brand && draft.line) line.value = draft.line;
       if (!name.value && draft.name) name.value = draft.name;
       if (!dir.value && draft.dir) dir.value = draft.dir;
-      status.textContent = result.data.text.trim()
-        ? 'Проверьте поля и нажмите «Сохранить».'
-        : 'Текст не читается. Снимите этикетку крупнее или заполните поля вручную.';
-      if (!name.value && draft.candidates.length) {
+      const fields = [brand, line, name, dir];
+      const changed = fields.some((field, i) => field.value && field.value !== original[i]);
+      status.textContent = changed
+        ? 'Проверьте распознанные поля и заполните остальные.'
+        : 'Не удалось уверенно прочитать этикетку. Снимите одну банку крупно, без бликов, или заполните поля вручную.';
+      if (!name.value && draft.candidates.length && draft.candidates.length <= 3) {
+        status.textContent = 'Проверьте варианты названия или введите своё.';
+        suggestions.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:8px';
         suggestions.append(el('div', 'sub', 'Выберите название с этикетки'));
-        for (const candidate of draft.candidates.slice(0, 12)) {
-          suggestions.append(mk(candidate, () => { name.value = candidate; }));
+        for (const candidate of draft.candidates) {
+          suggestions.append(mk(candidate, () => {
+            name.value = candidate;
+            suggestions.replaceChildren();
+            status.textContent = 'Проверьте название и заполните остальные поля.';
+          }));
         }
       }
     } catch (error) {
